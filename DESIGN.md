@@ -49,6 +49,8 @@ Hoofdsecties sluiten af met een harde lijn van 2px in inkt, zoals de werkkaart v
 | Incidentconsole | `game.js` | Een HUD met klok, schade en doelen in drie vakken, daaronder het donkere scherm. Een melding is vet, een gevolg vermiljoen met het woord "Gevolg", een gehaald doel en de gewonnen nabespreking violet |
 | Lab | `labs.js` | Een raam met een kopregel `LAB`; machine-uitvoer is een donker scherm in beide thema's |
 | Room af | `renderRoomDone` | Het bewezen blok met het NineMinds-teken in violet |
+| Hacker HQ | `hq.js` | Kop met een rangblok in een rand; skill-radar in inkt met een vlak in de verzonken ondergrond (een domein op 100% krijgt een violette stip); mijlpalen op een lijn met knooppunten zoals een leerpad; een activiteitenkaart in grijstinten van inkt, geen kleur |
+| HQ-gereedschap | `hacker-labs.js` | Labs met kopregel `LAB`; commando's op het donkere scherm; "goed"/"in scope" violet met vinkje, "mist"/"buiten scope" vermiljoen met kruis, "zwak" inkt |
 | Voet | `renderFooter` | *Een product van* met het woordmerk, en de regel over ethiek |
 
 ## Beweging

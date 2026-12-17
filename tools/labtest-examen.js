@@ -18,7 +18,7 @@ const LS = 'nineminds-cyber-dojo-v1';
 
   await open('#/routes');
   const routes = await page.evaluate(() => window.CS.routes.map((r) => r.id));
-  ok('Zes leerroutes op de routepagina', routes.length === 6 && (await page.$$('.pathrow')).length === 6);
+  ok('Zeven leerroutes op de routepagina', routes.length === 7 && (await page.$$('.pathrow')).length === 7);
   for (const id of routes) {
     await open('#/route/' + id);
     const rows = (await page.$$('.spine .roomrow')).length;

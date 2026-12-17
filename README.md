@@ -140,6 +140,20 @@ Van fenomeen naar interventie: denken en werken als intelligence-analist.
 13. **IoT-botnet & de DDoS-economie** — hoe botnets ontstaan, DDoS-typen, booter/stresser-diensten en de geldstroom, plus mitigatie.
 14. **Infostealers & gestolen-datamarkten** — infostealers, stealer logs, combolists en credential stuffing, de geldstroom en je verdediging.
 
+### 🎩 Ethical hacker: je carrière (tweede portaal: Hacker HQ)
+Het pad naar je eerste baan als pentester of bug bounty hunter, met een eigen dashboard op `#/hq` (Hacker HQ in de topbalk). Zie [ADR-0005](docs/adr/0005-hacker-hq.md).
+1. **De ethical hacker: rollen, route en de wet** — rollen, certificeringsladder (eJPT → PNPT → OSCP), portfolio, art. 138ab Sr en CVD.
+2. **Je eigen hacklab en een werkmethode** — virtualisatie, legale oefenplekken, notities en de cyclus van verkennen tot rapport.
+3. **Diensten enumereren** — van open poort naar ingang: FTP, SSH, SMB, HTTP, DNS, SNMP, SMTP, LDAP en databases.
+4. **Webapplicaties testen** — proxy, toegangscontrole en IDOR, path traversal, XSS, CSRF, SSRF en uploads.
+5. **API's en moderne apps testen** — REST, GraphQL en de OWASP API Security Top 10.
+6. **Linux: rechten verhogen met een checklist** — sudo, SUID, capabilities, cron, PATH en de fix voor de beheerder.
+7. **Windows en Active Directory door de ogen van een aanvaller** — services, tokens, Kerberoasting en detectie.
+8. **Bug bounty en responsible disclosure** — scope lezen, een goed rapport en CVD in Nederland.
+9. **Proefpentest: Operatie Glazen Huis** — alle fasen in één opdracht, van scope tot rapport.
+
+**Hacker HQ** bundelt: een dojo-rang en skill-radar, een certificeringsroute in vijf mijlpalen met doel en streefdatum, een **pentest-werkplek** (scope met live controle, hosts, bevindingen met CVSS, checklist per fase, rapport in Markdown), een **oefenlog** voor machines op Hack The Box, TryHackMe en andere platforms, een activiteitenkaart, en zestien tools, waaronder acht nieuwe: Nmap-commandobouwer, poort- en dienstenreferentie, scope-checker, security-header-check, entropie- en kraaktijdrekenaar, woordenlijst-generator, dork-bouwer en commandospiekbrief. Alles blijft in je browser en gaat mee in je back-up.
+
 ### 🔎 Tactisch analist cybercrime
 Een apart pad voor de functie tactisch analist bij een politieteam cybercrime, gebouwd op de vacature van het Team Cybercrime in Den Haag. De analyse van de vacature staat in [`docs/analyse-vacature-tactisch-analist.md`](docs/analyse-vacature-tactisch-analist.md); de leerroute met dezelfde naam combineert dit pad met de intelligence-rooms en sluit af met een proefexamen.
 1. **De functie: tactisch analist cybercrime** — de vier rollen, DRIO en DRR, het landelijke netwerk, de eisen per room en de voorwaarden.
@@ -343,6 +357,7 @@ Werkwijze:
 | `node tools/labtest-game.js [--shots map]` | Speelt elke game room in de browser met zijn oplossingsroute, en test misgrepen, verliezen en de telefoonweergave. |
 | `node tools/labtest-leerlus.js` | Test de leerlus in een proefroom: gelaagde hints en hun XP-prijs, foutfeedback, herhaling en oude voortgang. |
 | `node tools/audit.js [--md]` | Classificeert elke vraag (herinneren, toepassen, analyseren) en zet de rooms op volgorde van zwakste eerst. |
+| `node tools/labtest-hq.js` | Test Hacker HQ: dashboard, alle HQ-tools, de werkplek (scope, bevinding, rapport) en het oefenlog, ook op 390 px. |
 | `node tools/labtest-meester.js` | Test de labs van Meesterproeven (Vigenère, many-time pad, Benford, Bayes, RSA, VM), de sleutelcasussen en de antwoorden van die rooms. |
 
 *(De testscripts gebruiken Node + Playwright; de validator en build werken met alleen Node.)*
