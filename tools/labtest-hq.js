@@ -28,6 +28,7 @@ const url = 'file://' + path.join(__dirname, '..', 'index.html');
     await p.fill('textarea[aria-label="Scope"]', '10.10.40.0/24\n!10.10.40.1'); await p.fill('input[aria-label="Snelle scopecontrole"]', '10.10.40.1');
     const sc = await p.textContent('.hq-verdict'); if (!/Buiten/.test(sc)) errs.push('scope check wrong: ' + sc);
     await p.click('text=Bevinding toevoegen'); await p.fill('input[aria-label="7.5"]', '9.8'); await p.press('input[aria-label="7.5"]', 'Tab');
+    if (await p.$('a[href^="#/hq/mentor/bevinding"]')) errs.push(tag + ' mentorknop zichtbaar terwijl de mentor niet is ingesteld');
     await p.click('text=Voorbeeld tonen'); const rep = await p.textContent('.hq-report'); if (!/1 kritiek/.test(rep)) errs.push('report wrong: ' + rep.slice(0, 300));
     
     // professionele laag: rapport, opdrachtbevestiging, netwerkkaart en de nieuwe tools

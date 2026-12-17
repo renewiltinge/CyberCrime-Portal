@@ -590,7 +590,7 @@ Cookie: sessie=9f2c1e7ab3d4; taal=nl
     const PH = (CS.hq && CS.hq.PHASES) || [];
     bar.append(el('button', { class: 'btn primary', onclick: () => window.print() }, [CS.icon('download', 16), el('span', { text: 'Afdrukken of opslaan als pdf' })]),
       el('button', { class: 'btn', onclick: () => download('rapport-' + e.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.md', CS.hqReport(e), 'text/markdown') }, [CS.icon('note', 16), el('span', { text: 'Markdown' })]),
-      CS.hqMentor ? el('a', { class: 'btn', href: '#/hq/mentor/samenvatting/' + e.id }, [CS.icon('mentor', 16), el('span', { text: e.mgmt ? 'Samenvatting opnieuw laten schrijven' : 'Samenvatting door de mentor' })]) : null,
+      CS.hqMentor && CS.hqMentor.ready() ? el('a', { class: 'btn', href: '#/hq/mentor/samenvatting/' + e.id }, [CS.icon('mentor', 16), el('span', { text: e.mgmt ? 'Samenvatting opnieuw laten schrijven' : 'Samenvatting door de mentor' })]) : null,
       el('a', { class: 'btn', href: '#/hq/werkplek/' + e.id }, [CS.icon('arrowLeft', 16), el('span', { text: 'Terug naar de opdracht' })]));
     const fs = (e.findings || []).slice().sort((a, b) => (+b.cvss || 0) - (+a.cvss || 0));
     cover(doc, 'Rapport penetratietest', e, { status: fs.some((f) => !f.desc || !f.fix) ? 'Concept' : 'Definitief' });
