@@ -926,7 +926,9 @@
         saveState(); paintXP(); paintHints();
       });
       paintHints();
-      node.append(el('div', { class: 'hintrow' }, btn));
+      const mentorLink = CS.hqMentor && CS.hqMentor.ready() && !isAnswered(room.id, ti, qi)
+        ? el('a', { class: 'lnk hq-askmentor', href: '#/hq/mentor/hint/' + encodeURIComponent(room.id) + '/' + ti + '-' + qi + '-' + (STATE.hintsUsed[key] || 0) }, [CS.icon('mentor', 14), el('span', { text: ' Vraag de mentor' })]) : null;
+      node.append(el('div', { class: 'hintrow' }, [btn, mentorLink]));
       node.append(list);
     }
     node.append(feedback);

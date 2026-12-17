@@ -156,6 +156,8 @@ Het pad naar je eerste baan als pentester of bug bounty hunter, met een eigen da
 
 HQ is ook de werkplek van **NineMinds** ([ADR-0006](docs/adr/0006-hq-als-werkplek-van-nineminds.md)): een ops-console met een briefing van vandaag, een bedrijfsprofiel (`#/hq/bedrijf`), per opdracht een live netwerkkaart en risicoraster, een **rapport penetratietest** en een **opdrachtbevestiging met vrijwaring** in huisstijl (afdrukbaar als pdf), en vier extra tools: Nmap-uitvoer lezen (met import in de werkplek), aanvalspaden in AD (kortste pad en knelpunten), wachtwoordaudit-analyse en HTTP-verzoek omzetten (met geheimen weggelakt).
 
+**AI-mentor** (`#/hq/mentor`, [ADR-0007](docs/adr/0007-ai-mentor.md)): Claude als reviewer, docent en coach. Laat een bevinding beoordelen, de managementsamenvatting schrijven (over te nemen in het rapport), een hint geven bij een vraag in een room zonder het antwoord te verklappen, een writeup maken van je oefenlog, of spar over je loopbaan. De mentor loopt via je eigen Cloudflare Worker in [`mentor/`](mentor/README.md), zodat de API-sleutel nooit in de browser staat; installeren kost ongeveer tien minuten, gebruik meestal een paar cent per vraag.
+
 ### 🔎 Tactisch analist cybercrime
 Een apart pad voor de functie tactisch analist bij een politieteam cybercrime, gebouwd op de vacature van het Team Cybercrime in Den Haag. De analyse van de vacature staat in [`docs/analyse-vacature-tactisch-analist.md`](docs/analyse-vacature-tactisch-analist.md); de leerroute met dezelfde naam combineert dit pad met de intelligence-rooms en sluit af met een proefexamen.
 1. **De functie: tactisch analist cybercrime** — de vier rollen, DRIO en DRR, het landelijke netwerk, de eisen per room en de voorwaarden.
@@ -360,6 +362,8 @@ Werkwijze:
 | `node tools/labtest-leerlus.js` | Test de leerlus in een proefroom: gelaagde hints en hun XP-prijs, foutfeedback, herhaling en oude voortgang. |
 | `node tools/audit.js [--md]` | Classificeert elke vraag (herinneren, toepassen, analyseren) en zet de rooms op volgorde van zwakste eerst. |
 | `node tools/labtest-hq.js` | Test Hacker HQ: dashboard, alle HQ-tools, de werkplek (scope, bevinding, rapport), nmap-import, aanvalspad, weglakken, rapport en opdrachtbevestiging, en het oefenlog, ook op 390 px. |
+| `node tools/labtest-mentor.js` | Test de AI-mentor met een nagebootste worker: instellen, toestemming, streaming en opmaak, samenvatting in het rapport, hint vanuit een room, writeup, coach, fouten, weigering en XSS, ook op 390 px. |
+| `cd mentor && npm test` | Test de mentor-worker zelf (toegang, CORS, invoer, streaming, fouten) met een nagebootste Claude API. |
 | `node tools/labtest-meester.js` | Test de labs van Meesterproeven (Vigenère, many-time pad, Benford, Bayes, RSA, VM), de sleutelcasussen en de antwoorden van die rooms. |
 
 *(De testscripts gebruiken Node + Playwright; de validator en build werken met alleen Node.)*
@@ -397,6 +401,9 @@ assets/
   js/app.js             # engine: routering, leerpaden, voortgang, XP, badges, zoeken
   js/labs.js            # alle interactieve labs + crypto-helpers
   js/game.js            # de incidentconsole voor de game rooms (zie docs/adr/0003)
+  js/hacker-labs.js     # gereedschap voor de ethical hacker (zie docs/adr/0005)
+  js/hq.js, hq-pro.js   # Hacker HQ: dashboard, werkplek, rapport (zie docs/adr/0005 en 0006)
+  js/hq-mentor.js       # de AI-mentor in HQ (zie docs/adr/0007)
 content/
   rooms/*.js            # de lesinhoud (één bestand per room)
 docs/CONTENT-SPEC.md    # handleiding om content te schrijven
@@ -405,6 +412,7 @@ docs/deploy-advies-prompt.md  # prompt om per project de beste gratis hosting te
 _headers                # HTTP-headers voor Cloudflare Pages
 nineminds/              # de NineMinds-huislaag: tokens, letters, teken (niet met de hand bewerken)
 tools/                  # validate / build / smoke / labtest
+mentor/                 # Cloudflare Worker voor de AI-mentor, met eigen deploy en tests
 ```
 
 ---

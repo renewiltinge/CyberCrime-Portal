@@ -83,6 +83,7 @@ ${safeJs(read('assets/js/hq.js'))}
 </script>
 <script>
 ${safeJs(read('assets/js/hq-pro.js'))}
+${safeJs(read('assets/js/hq-mentor.js'))}
 </script>
 ${roomScripts}
 <script>CS.boot();</script>

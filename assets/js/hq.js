@@ -258,6 +258,14 @@
         hq().log.slice(-3).reverse().map((x) => el('div', { class: 'hq-mini' }, [el('span', { text: x.name + ' · ' + x.platform }), el('span', { class: 'num', text: x.date || '' })])),
         el('a', { class: 'btn', href: '#/hq/oefenlog' }, [el('span', { text: 'Naar het oefenlog' }), CS.icon('arrowRight', 16)])].flat()),
     ]);
+    if (CS.hqMentor) {
+      const on = CS.hqMentor.ready();
+      wp.append(el('div', { class: 'hq-card hq-span hq-mentor-card' }, [
+        el('div', {}, [el('div', { class: 'stamp', text: 'AI-mentor · ' + (on ? 'verbonden' : 'nog niet ingesteld') }), el('h3', { text: 'Een reviewer, docent en coach naast je' }),
+          el('p', { text: 'Laat Claude je bevindingen beoordelen, je managementsamenvatting schrijven, een hint geven zonder het antwoord te verklappen, of een writeup maken van je aantekeningen.' })]),
+        el('a', { class: 'btn' + (on ? '' : ' primary'), href: '#/hq/mentor' }, [CS.icon('mentor', 16), el('span', { text: on ? 'Naar de mentor' : 'Mentor instellen' })]),
+      ]));
+    }
     const lastE = engs[engs.length - 1];
     if (lastE && CS.hqPro && (lastE.hosts || []).length) wp.append(el('div', { class: 'hq-screen hq-span' }, [el('div', { class: 'stamp', text: 'Netwerkkaart · ' + lastE.name }), CS.hqPro.netmap(lastE)]));
     wrap.append(section('Werkplek en oefenlog', 'Werk als een professional: notities, bewijs en een rapport op naam van ' + ((hq().profile && hq().profile.company) || 'NineMinds') + '.', el('div', {}, [wp, el('div', { class: 'hq-links' }, [el('a', { class: 'btn', href: '#/hq/bedrijf' }, [CS.icon('user', 16), el('span', { text: 'Bedrijfsprofiel' })])])])));
@@ -394,7 +402,7 @@
         const sev = SEV(+f.cvss || 0);
         const status = el('select', { 'aria-label': 'Status' }, ['Open', 'Gemeld', 'Opgelost', 'Geaccepteerd risico'].map((s) => el('option', { value: s, text: s, selected: f.status === s })));
         status.addEventListener('change', () => { f.status = status.value; save(); });
-        card.append(el('div', { class: 'hq-finding-head' }, [el('span', { class: 'hq-sev', text: sev }), inp('title', 'Titel, bijv. SQL-injectie in zoekfunctie'), el('button', { class: 'btn small ghost', 'aria-label': 'Bevinding verwijderen', onclick: () => { if (confirm('Deze bevinding verwijderen?')) { e.findings.splice(e.findings.indexOf(f), 1); save(); drawFindings(); } } }, CS.icon('trash', 16))]),
+        card.append(el('div', { class: 'hq-finding-head' }, [el('span', { class: 'hq-sev', text: sev }), inp('title', 'Titel, bijv. SQL-injectie in zoekfunctie'), CS.hqMentor ? el('a', { class: 'btn small ghost', href: '#/hq/mentor/bevinding/' + e.id + '/' + f.id, title: 'Laat de AI-mentor deze bevinding beoordelen', 'aria-label': 'Mentor laten meelezen' }, CS.icon('mentor', 16)) : null, el('button', { class: 'btn small ghost', 'aria-label': 'Bevinding verwijderen', onclick: () => { if (confirm('Deze bevinding verwijderen?')) { e.findings.splice(e.findings.indexOf(f), 1); save(); drawFindings(); } } }, CS.icon('trash', 16))]),
           el('div', { class: 'hq-fields' }, [el('div', {}, [el('label', { text: 'CVSS-score (0–10)' }), inp('cvss', '7.5')]), el('div', {}, [el('label', { text: 'CVSS-vector (optioneel)' }), inp('vector', 'CVSS:3.1/AV:N/AC:L/…')]), el('div', {}, [el('label', { text: 'Host' }), inp('host', '10.10.40.12')]), el('div', {}, [el('label', { text: 'Status' }), status])]),
           el('label', { text: 'Beschrijving en reproductie' }), inp('desc', 'Wat, waar, en de stappen om het te reproduceren', true),
           el('label', { text: 'Impact' }), inp('impact', 'Wat kan een aanvaller hiermee?', true),
@@ -445,7 +453,8 @@
     const L = [];
     L.push('# Pentestrapport: ' + e.name, '', '| | |', '|---|---|', '| Opdrachtgever | ' + (e.client || '—') + ' |', '| Gestart | ' + (e.start || '—') + ' |', '| Rapportdatum | ' + today() + ' |', '| Hosts onderzocht | ' + e.hosts.length + ' |', '');
     L.push('## Managementsamenvatting', '');
-    if (!fs.length) L.push('Er zijn geen bevindingen vastgelegd.', '');
+    if (e.mgmt) L.push(String(e.mgmt).trim(), '');
+    else if (!fs.length) L.push('Er zijn geen bevindingen vastgelegd.', '');
     else {
       L.push('Tijdens de test zijn ' + fs.length + ' bevindingen gedaan: ' + ['Kritiek', 'Hoog', 'Middel', 'Laag', 'Info'].filter((s) => c[s]).map((s) => c[s] + ' ' + s.toLowerCase()).join(', ') + '.' +
         (worst ? ' De ernstigste is "' + (worst.title || 'zonder titel') + '" (CVSS ' + (worst.cvss || '?') + ', ' + SEV(+worst.cvss || 0).toLowerCase() + ').' : ''), '');
@@ -482,7 +491,7 @@
     if (h.log.length) {
       const tb = el('tbody');
       h.log.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).forEach((x) => tb.append(el('tr', {}, [el('td', { class: 'num', text: x.date || '' }), el('td', { text: x.platform }), el('td', {}, el('strong', { text: x.name })), el('td', { text: x.diff }), el('td', { text: x.os || '' }), el('td', { text: x.notes || '' }),
-        el('td', {}, el('button', { class: 'btn small ghost', 'aria-label': 'Verwijderen', onclick: () => { h.log.splice(h.log.indexOf(x), 1); save(); renderLog(); } }, CS.icon('trash', 16)))])));
+        el('td', { class: 'hq-rowacts' }, [CS.hqMentor ? el('a', { class: 'btn small ghost', href: '#/hq/mentor/writeup/' + x.id, title: x.writeup ? 'Writeup bekijken of opnieuw maken' : 'Writeup laten maken door de AI-mentor', 'aria-label': 'Writeup' }, CS.icon(x.writeup ? 'check' : 'mentor', 16)) : null, el('button', { class: 'btn small ghost', 'aria-label': 'Verwijderen', onclick: () => { h.log.splice(h.log.indexOf(x), 1); save(); renderLog(); } }, CS.icon('trash', 16))])])));
       wrap.append(el('div', { class: 'hq-scroll' }, el('table', { class: 'hq-table' }, [el('thead', {}, el('tr', {}, ['Datum', 'Platform', 'Machine', 'Niveau', 'Soort', 'Les', ''].map((t) => el('th', { text: t })))), tb])));
     } else wrap.append(el('p', { class: 'found-note', text: 'Nog niets gelogd. Begin met een makkelijke Linux-machine en schrijf na afloop je les op.' }));
     wrap.append(el('p', {}, el('a', { class: 'btn', href: '#/hq' }, [CS.icon('arrowLeft', 16), el('span', { text: 'Terug naar Hacker HQ' })])));
@@ -490,9 +499,10 @@
   }
 
   CS.renderHQ = function (h) {
-    const m = h.match(/^#\/hq\/(werkplek|oefenlog|tool|bedrijf|rapport|roe)(?:\/(.+))?$/);
+    const m = h.match(/^#\/hq\/(werkplek|oefenlog|tool|bedrijf|rapport|roe|mentor)(?:\/(.+))?$/);
     const P = CS.hqPro;
     if (!m) renderDash();
+    else if (m[1] === 'mentor' && CS.hqMentor) CS.hqMentor.render(h);
     else if (m[1] === 'bedrijf' && P) P.renderProfile();
     else if (m[1] === 'rapport' && P) P.renderReport(decodeURIComponent(m[2] || ''));
     else if (m[1] === 'roe' && P) P.renderRoE(decodeURIComponent(m[2] || ''));

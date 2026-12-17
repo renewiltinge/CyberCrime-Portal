@@ -1187,3 +1187,64 @@ a.hq-mini:hover span:first-child { text-decoration: underline; }
 .nm-pre { color: var(--text); }
 .nm-sec .hq-sevleg { margin-bottom: 14px; }
 .nm-sec .nm-pre + p, .nm-sec .nm-meta + p { margin-top: 14px; }
+
+/* ---------- Hacker HQ: AI-mentor (assets/js/hq-mentor.js, ADR-0007) ----------
+   De mentor schrijft op papier (inkt), de status staat op een machineregel. Geen derde kleur:
+   klaar is violet met vinkje, een fout of weigering vermiljoen. */
+.hq-mentor-card { display: flex; flex-direction: row; gap: 24px; align-items: center; justify-content: space-between; }
+.hq-mentor-card p { margin-bottom: 0; }
+.hq-mentor-card .btn { flex: none; }
+.hq-mentor-settings { border: 1px solid var(--border-strong); background: var(--surface); padding: 12px 18px; margin: 6px 0 22px; }
+.hq-mentor-settings summary { cursor: pointer; list-style: none; padding: 4px 0; }
+.hq-mentor-settings summary::-webkit-details-marker { display: none; }
+.hq-mentor-settings summary::before { content: '+ '; font-family: var(--mono); color: var(--muted); }
+.hq-mentor-settings[open] summary::before { content: '− '; }
+.hq-mentor-settings .hq-fields { margin-top: 12px; }
+.hq-steps-plain { margin: 12px 0 6px; padding-left: 20px; line-height: 1.6; font-size: 0.92rem; }
+.hq-steps-plain li { margin: 4px 0; }
+.hq-verdict-line { min-height: 1.6em; margin: 10px 0 4px; font-size: 0.9rem; }
+.hq-verdict-line .ok { color: var(--good); display: inline-flex; gap: 4px; align-items: center; }
+.hq-verdict-line .no { color: var(--bad); }
+.hq-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.86rem; color: var(--muted); margin: 6px 0 18px; padding: 10px 12px; border: 1px solid var(--border); }
+.hq-consent input { margin-top: 3px; flex: none; }
+.hq-consent.need { border-color: var(--bad); color: var(--text); }
+.hq-mentor-body > label { display: block; margin: 14px 0 6px; font-size: 0.82rem; color: var(--muted); }
+.hq-mentor-body textarea { width: 100%; }
+.hq-mentor-q { border-left: 2px solid var(--text); padding: 4px 0 4px 16px; margin: 16px 0; }
+.hq-mentor-q p { margin: 6px 0; font-weight: 500; }
+.hq-mentor-q ol { margin: 6px 0; padding-left: 20px; color: var(--muted); }
+.hq-mentor-run { margin-top: 18px; }
+.hq-mentor-status { font-family: var(--mono); font-size: 0.8rem; min-height: 1.6em; margin: 12px 0 0; color: var(--muted); }
+.hq-mentor-status .pr { color: var(--text); font-weight: 500; }
+.hq-mentor-status.ok { color: var(--good); }
+.hq-mentor-status.bad, .hq-mentor-status.bad .pr { color: var(--bad); }
+.hq-mentor-status .cur { display: inline-block; width: 0.55em; height: 1em; vertical-align: -0.15em; background: currentColor; margin-left: 3px; animation: hqBlink 1.05s steps(1) infinite; }
+.hq-mentor-out { background: var(--surface); border: 1px solid var(--border-strong); border-top: 2px solid var(--text); padding: 20px 26px; margin-top: 10px; line-height: 1.65; overflow-wrap: anywhere; }
+.hq-mentor-out h3 { font-size: 1.05rem; margin: 18px 0 6px; }
+.hq-mentor-out h3:first-child, .hq-mentor-out h4:first-child { margin-top: 0; }
+.hq-mentor-out h4 { font-size: 0.95rem; margin: 14px 0 4px; }
+.hq-mentor-out p { margin: 8px 0; }
+.hq-mentor-out ul, .hq-mentor-out ol { margin: 8px 0; padding-left: 22px; }
+.hq-mentor-out li { margin: 3px 0; }
+.hq-mentor-out code, .hq-bubble code { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); padding: 1px 4px; }
+mark.hq-todo { background: transparent; border-bottom: 1px dashed var(--text); color: var(--text); font-style: italic; }
+.hq-mentor-meta { font-size: 0.72rem; color: var(--muted); margin: 8px 0; }
+.hq-chat { display: flex; flex-direction: column; gap: 12px; margin: 10px 0 14px; }
+.hq-bubble { max-width: 86%; padding: 12px 16px; border: 1px solid var(--border-strong); background: var(--surface); line-height: 1.6; }
+.hq-bubble.user { align-self: flex-end; background: var(--surface-2); border-color: var(--border); }
+.hq-bubble.assistant { align-self: flex-start; border-left: 2px solid var(--text); }
+.hq-bubble .stamp { font-size: 0.66rem; margin-bottom: 4px; }
+.hq-bubble .c p { margin: 6px 0; white-space: pre-wrap; }
+.hq-bubble.assistant .c p { white-space: normal; }
+.hq-bubble h3 { font-size: 1rem; margin: 10px 0 4px; }
+.hq-bubble ul, .hq-bubble ol { padding-left: 20px; margin: 6px 0; }
+.hq-mentor textarea { width: 100%; }
+.hq-rowacts { white-space: nowrap; }
+.hintrow .hq-askmentor { margin-left: 16px; display: inline-flex; align-items: center; gap: 4px; }
+@media (max-width: 620px) {
+  .hq-mentor-card { flex-direction: column; align-items: flex-start; }
+  .hq-mentor-out { padding: 16px; }
+  .hq-bubble { max-width: 100%; }
+}
+@media print { .hq-mentor-settings, .hq-mentor-run .hq-links, .hq-consent { display: none; } }
+.hq-mentor [hidden] { display: none !important; }

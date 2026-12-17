@@ -9,3 +9,7 @@ wrangler.jsonc
 .assetsignore
 *.md
 nineminds/sync.ps1
+
+# De AI-mentor is een aparte worker met eigen deploy (mentor/README.md); niet als statisch bestand publiceren.
+mentor
+.dev.vars

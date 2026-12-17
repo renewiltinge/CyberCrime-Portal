@@ -1,0 +1,22 @@
+# AI-mentor voor Hacker HQ. Uitleg: mentor/README.md
+name = "nineminds-mentor"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Herkomsten die de mentor mogen gebruiken, komma-gescheiden.
+# "null" is de dojo geopend als bestand (file://). Zet hier ook je eigen domein als je de dojo host.
+ALLOWED_ORIGINS = "null"
+# Optioneel ander model; standaard claude-opus-5-5.
+# MENTOR_MODEL = "claude-opus-5-5"
+
+# Maximaal 10 verzoeken per minuut, als rem op kosten bij een uitgelekte toegangscode.
+[[ratelimits]]
+name = "MENTOR_LIMIT"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# Secrets, niet in dit bestand:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put MENTOR_CODE

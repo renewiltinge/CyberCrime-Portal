@@ -48,6 +48,7 @@
     trash: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
     note: '<path d="M6 3.5h9l3 3V20.5H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/>',
     radar: '<path d="M12 3 20 9l-3 10H7L4 9z"/><path d="M12 8l4 3-1.5 5h-5L8 11z"/>',
+    mentor: '<path d="M4.5 5.5h15v10h-7l-4 3.5v-3.5h-4z"/><path d="M12 8v4M10 10h4"/>',
 
     // de elf leerpaden
     'path-fundamenten': '<path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5Z"/><path d="m4 12.5 8 4.5 8-4.5M4 16.5 12 21l8-4.5"/>',

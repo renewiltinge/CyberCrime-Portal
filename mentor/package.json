@@ -1,0 +1,14 @@
+{
+  "name": "nineminds-mentor",
+  "private": true,
+  "type": "module",
+  "description": "AI-mentor voor Hacker HQ: een Cloudflare Worker die de Claude API aanroept, met de sleutel aan de serverkant.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev": "npx wrangler dev -c wrangler.toml",
+    "deploy": "npx wrangler deploy -c wrangler.toml"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  }
+}

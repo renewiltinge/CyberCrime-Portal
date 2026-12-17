@@ -53,6 +53,7 @@ Hoofdsecties sluiten af met een harde lijn van 2px in inkt, zoals de werkkaart v
 | HQ-gereedschap | `hacker-labs.js` | Labs met kopregel `LAB`; commando's op het donkere scherm; "goed"/"in scope" violet met vinkje, "mist"/"buiten scope" vermiljoen met kruis, "zwak" inkt |
 | HQ-werkplek | `hq-pro.js` | Ops-console en netwerkkaart op het donkere scherm; ernst als balk en raster: kritiek/hoog vermiljoen, middel inkt, laag en info open, altijd met getal |
 | Documenten | `hq-pro.js` | Rapport en opdrachtbevestiging als vel papier: voorblad met het teken en *Vertrouwelijk* in vermiljoen, genummerde secties onder een inktlijn; afdrukbaar, het voorblad op een eigen pagina |
+| AI-mentor | `hq-mentor.js` | Het antwoord als vel papier met een inktlijn erboven; de status op een machineregel met knipperende cursor; klaar violet, fout of weigering vermiljoen; `[aanvullen: ...]` onderstreept met een stippellijn, niet in kleur |
 | Voet | `renderFooter` | *Een product van* met het woordmerk, en de regel over ethiek |
 
 ## Beweging

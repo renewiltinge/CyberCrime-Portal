@@ -590,6 +590,7 @@ Cookie: sessie=9f2c1e7ab3d4; taal=nl
     const PH = (CS.hq && CS.hq.PHASES) || [];
     bar.append(el('button', { class: 'btn primary', onclick: () => window.print() }, [CS.icon('download', 16), el('span', { text: 'Afdrukken of opslaan als pdf' })]),
       el('button', { class: 'btn', onclick: () => download('rapport-' + e.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.md', CS.hqReport(e), 'text/markdown') }, [CS.icon('note', 16), el('span', { text: 'Markdown' })]),
+      CS.hqMentor ? el('a', { class: 'btn', href: '#/hq/mentor/samenvatting/' + e.id }, [CS.icon('mentor', 16), el('span', { text: e.mgmt ? 'Samenvatting opnieuw laten schrijven' : 'Samenvatting door de mentor' })]) : null,
       el('a', { class: 'btn', href: '#/hq/werkplek/' + e.id }, [CS.icon('arrowLeft', 16), el('span', { text: 'Terug naar de opdracht' })]));
     const fs = (e.findings || []).slice().sort((a, b) => (+b.cvss || 0) - (+a.cvss || 0));
     cover(doc, 'Rapport penetratietest', e, { status: fs.some((f) => !f.desc || !f.fix) ? 'Concept' : 'Definitief' });
@@ -598,9 +599,9 @@ Cookie: sessie=9f2c1e7ab3d4; taal=nl
     const c = {}; fs.forEach((f) => { const s = SEV(+f.cvss || 0); c[s] = (c[s] || 0) + 1; });
     doc.append(sec('1', 'Managementsamenvatting', [
       el('div', { class: 'nm-verdict' }, [el('div', { class: 'stamp', text: 'Totaalbeeld' }), el('div', { class: 'v' + (worst === 'Kritiek' || worst === 'Hoog' ? ' hot' : ''), text: worst ? worst : 'Geen bevindingen' })]),
-      el('p', { text: fs.length ? (profile().company || 'NineMinds') + ' heeft ' + (e.client ? e.client + ' ' : 'de omgeving ') + 'getest en ' + fs.length + ' bevindingen gedaan: ' + SEVS.filter((s) => c[s]).map((s) => c[s] + ' ' + s.toLowerCase()).join(', ') + '. ' + (fs[0] ? 'De ernstigste is "' + (fs[0].title || 'zonder titel') + '"' + (fs[0].impact ? ': ' + fs[0].impact.replace(/\s+/g, ' ').slice(0, 220) : '.') : '') : 'Binnen de scope zijn geen kwetsbaarheden gevonden. Dat zegt iets over deze test in deze periode, niet dat de omgeving foutloos is.' }),
+      ...(e.mgmt ? String(e.mgmt).split(/\n\s*\n/).map((t) => el('p', { text: t.replace(/\s*\n\s*/g, ' ').trim() })).filter((p) => p.textContent) : [el('p', { text: fs.length ? (profile().company || 'NineMinds') + ' heeft ' + (e.client ? e.client + ' ' : 'de omgeving ') + 'getest en ' + fs.length + ' bevindingen gedaan: ' + SEVS.filter((s) => c[s]).map((s) => c[s] + ' ' + s.toLowerCase()).join(', ') + '. ' + (fs[0] ? 'De ernstigste is "' + (fs[0].title || 'zonder titel') + '"' + (fs[0].impact ? ': ' + fs[0].impact.replace(/\s+/g, ' ').slice(0, 220) : '.') : '') : 'Binnen de scope zijn geen kwetsbaarheden gevonden. Dat zegt iets over deze test in deze periode, niet dat de omgeving foutloos is.' })]),
       fs.length ? sevBar(fs) : null,
-      fs.length ? el('p', { text: 'Advies: los de bevindingen met ernst kritiek en hoog direct op, plan middel binnen dertig dagen, en laat daarna een hertest doen.' }) : null,
+      fs.length && !e.mgmt ? el('p', { text: 'Advies: los de bevindingen met ernst kritiek en hoog direct op, plan middel binnen dertig dagen, en laat daarna een hertest doen.' }) : null,
     ].filter(Boolean)));
     doc.append(sec('2', 'Opdracht en scope', [
       el('dl', { class: 'nm-meta wide' }, [['Opdrachtgever', e.client || '—'], ['Soort test', TYPES[e.type] || 'Niet vastgelegd'], ['Testvenster', (e.from ? fmtDate(e.from) : '—') + ' tot en met ' + (e.to ? fmtDate(e.to) : '—')], ['Bron-IP tester', e.srcip || '—']].flatMap(([k, v]) => [el('dt', { text: k }), el('dd', { text: v })])),
