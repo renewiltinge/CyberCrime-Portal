@@ -35,6 +35,7 @@ const ANSWERS = {
       if (r.url().endsWith('/v1/ping')) return route.fulfill({ status: 200, headers: { ...cors, 'content-type': 'application/json' }, body: JSON.stringify({ ok: true, model: 'claude-opus-5-5' }) });
       const body = JSON.parse(r.postData()); sent.push(body);
       if (mode === 'down') return route.fulfill({ status: 500, headers: { ...cors, 'content-type': 'application/json' }, body: JSON.stringify({ error: 'De worker is nog niet ingesteld.' }) });
+      if (mode === 'midError') return route.fulfill({ status: 200, headers: { ...cors, 'content-type': 'text/event-stream' }, body: sse([{ t: 'text', v: 'NineMinds heeft de omgeving' }, { t: 'error', v: 'De Claude API is even te druk.' }]) });
       if (mode === 'refusal') return route.fulfill({ status: 200, headers: { ...cors, 'content-type': 'text/event-stream' }, body: sse([{ t: 'done', stop: 'refusal', model: 'claude-opus-5-5', usage: { in: 10, out: 0 } }]) });
       const text = ANSWERS[body.task] || 'ok';
       const parts = text.match(/[\s\S]{1,9}/g);
@@ -117,6 +118,13 @@ const ANSWERS = {
     await expect(p.textContent('.hq-mentor-status').then((t) => /niet ingesteld/.test(t)), 'fout van de worker niet getoond');
     await expect(p.inputValue('textarea[aria-label="Je vraag"]').then((v) => v === 'En daarna?'), 'vraag niet teruggezet na fout');
     await expect(p.evaluate(() => CS.api.store().hq.coach.length === 2), 'mislukte vraag bleef in het gesprek');
+    mode = 'midError';
+    await p.goto(url + '#/hq/mentor/samenvatting/e1'); await p.click('text=Schrijf de samenvatting'); await p.waitForTimeout(300);
+    await expect(p.textContent('.hq-mentor-status').then((t) => /te druk/.test(t)), 'fout halverwege niet getoond');
+    await expect(p.$('text=Overnemen in het rapport').then((x) => !x), 'afgebroken samenvatting is over te nemen');
+    await p.goto(url + '#/hq/mentor/coach'); await p.fill('textarea[aria-label="Je vraag"]', 'Nog een vraag'); await p.click('text=Versturen'); await p.waitForTimeout(300);
+    await expect(p.evaluate(() => CS.api.store().hq.coach.length === 2), 'afgebroken coachantwoord bewaard');
+    await expect(p.textContent('.hq-mentor-status').then((t) => /te druk/.test(t)), 'coach: fout halverwege niet getoond');
     mode = 'refusal';
     await p.goto(url + '#/hq/mentor/bevinding/e1/f1'); await p.click('text=Laat de mentor meelezen'); await p.waitForTimeout(300);
     await expect(p.textContent('.hq-mentor-status').then((t) => /weigerde/.test(t)), 'weigering niet uitgelegd');

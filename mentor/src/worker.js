@@ -39,11 +39,8 @@ export async function handle(request, env, ctx, deps = {}) {
   if (url.pathname !== '/v1/mentor') return json({ error: 'Onbekende route.' }, 404, cors);
   if (request.method !== 'POST') return json({ error: 'Gebruik POST.' }, 405, cors);
 
-  if (env.MENTOR_LIMIT) {
-    const { success } = await env.MENTOR_LIMIT.limit({ key: 'mentor' });
-    if (!success) return json({ error: 'Even rustig aan: de limiet per minuut is bereikt.' }, 429, cors);
-  }
-
+  const declared = Number(request.headers.get('Content-Length'));
+  if (Number.isFinite(declared) && declared > MAX_BODY) return json({ error: 'Het verzoek is te groot.' }, 413, cors);
   const raw = await request.text();
   if (raw.length > MAX_BODY) return json({ error: 'Het verzoek is te groot.' }, 413, cors);
   let body;
@@ -52,6 +49,12 @@ export async function handle(request, env, ctx, deps = {}) {
   try { prompt = buildPrompt(body && body.task, body && body.input); } catch (e) {
     if (e instanceof BadInput) return json({ error: e.message }, 400, cors);
     throw e;
+  }
+
+  /* Pas na de controles: ongeldige verzoeken verbruiken de limiet niet. */
+  if (env.MENTOR_LIMIT) {
+    const { success } = await env.MENTOR_LIMIT.limit({ key: 'mentor' });
+    if (!success) return json({ error: 'Even rustig aan: de limiet per minuut is bereikt.' }, 429, cors);
   }
 
   const client = deps.client || new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });

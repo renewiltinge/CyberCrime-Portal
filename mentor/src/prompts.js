@@ -126,6 +126,12 @@ Regels:
 
 export const TASK_NAMES = Object.keys(TASKS);
 
+/* Gebruikerstekst mag het gegevensblok niet kunnen afsluiten: maak elke <invoer>- of </invoer>-tag onschadelijk. */
+export function neutralize(text) {
+  return String(text).replace(/<(\/?)(invoer)/gi, '‹$1$2');
+}
+const wrap = (text) => '<invoer>\n' + neutralize(text) + '\n</invoer>';
+
 /** Zet een verzoek van de pagina om in de onderdelen van een Messages-verzoek. Gooit BadInput bij ongeldige invoer. */
 export function buildPrompt(task, input) {
   const t = Object.prototype.hasOwnProperty.call(TASKS, task) ? TASKS[task] : null;
@@ -134,11 +140,10 @@ export function buildPrompt(task, input) {
   const system = BASE + '\n\n' + t.system;
   if (task === 'coach') {
     const msgs = data.messages.slice();
-    msgs[0] = { role: 'user', content: '<invoer>\n' + msgs[0].content + '\n</invoer>' };
-    for (let i = 1; i < msgs.length; i++) if (msgs[i].role === 'user') msgs[i] = { role: 'user', content: '<invoer>\n' + msgs[i].content + '\n</invoer>' };
+    for (let i = 0; i < msgs.length; i++) if (msgs[i].role === 'user') msgs[i] = { role: 'user', content: wrap(msgs[i].content) };
     return { system, messages: msgs, effort: t.effort };
   }
-  return { system, messages: [{ role: 'user', content: '<invoer>\n' + JSON.stringify(data, null, 1) + '\n</invoer>' }], effort: t.effort };
+  return { system, messages: [{ role: 'user', content: wrap(JSON.stringify(data, null, 1)) }], effort: t.effort };
 }
 
 /* ---- kleine controles: alleen tekst en getallen, met een maximale lengte ---- */

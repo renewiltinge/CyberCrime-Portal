@@ -55,7 +55,11 @@
       while ((i = buf.indexOf('\n\n')) >= 0) {
         const block = buf.slice(0, i); buf = buf.slice(i + 2);
         const line = block.split('\n').find((l) => l.startsWith('data: '));
-        if (line) { try { onEvent(JSON.parse(line.slice(6))); } catch (e) { /* onvolledig blok overslaan */ } }
+        if (!line) continue;
+        let ev;
+        try { ev = JSON.parse(line.slice(6)); } catch (e) { continue; /* onleesbaar blok overslaan */ }
+        if (ev.t === 'error') throw new Error(ev.v || 'Er ging iets mis in de worker.');
+        onEvent(ev);
       }
     }
   }
@@ -348,7 +352,7 @@
       h.coach.push({ role: 'user', content: text.slice(0, 4000) }); q.value = ''; draw();
       const live = { role: 'assistant', content: '' }; const node = bubble(live); chat.append(node);
       const c = node.querySelector('.c');
-      send.disabled = true; status.innerHTML = ''; status.append(el('span', { class: 'pr', text: 'mentor ›' }), el('span', { text: ' denkt na' }), el('span', { class: 'cur' }));
+      send.disabled = true; reset.disabled = true; status.innerHTML = ''; status.append(el('span', { class: 'pr', text: 'mentor ›' }), el('span', { text: ' denkt na' }), el('span', { class: 'cur' }));
       let stopReason = null;
       try {
         await ask('coach', { messages: h.coach }, (ev) => {
@@ -361,7 +365,7 @@
       } catch (e) {
         h.coach.pop(); q.value = text; node.remove(); save(); draw();
         status.innerHTML = ''; status.className = 'hq-mentor-status bad'; status.append(el('span', { class: 'pr', text: 'mentor ›' }), el('span', { text: ' ' + e.message }));
-      } finally { send.disabled = false; }
+      } finally { send.disabled = false; reset.disabled = false; }
     };
     send.addEventListener('click', go);
     q.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) go(); });
