@@ -19,11 +19,11 @@
 
   // ---- Model: domeinen, mijlpalen, rangen -----------------------------
   const DOMAINS = [
-    { k: 'Verkenning', rooms: ['netwerken-basis', 'verkenning-scannen', 'eh-dienst-enumeratie', 'osint-opsporing', 'osint-pivoting'] },
-    { k: 'Web', rooms: ['hoe-het-web-werkt', 'owasp-top-10', 'webhacking-sqli', 'eh-webapp-pentest', 'eh-api-security', 'veilig-ontwikkelen-codereview'] },
-    { k: 'Linux', rooms: ['linux-basis', 'eh-linux-privesc', 'range-eerste-inbraak', 'range-rechten-verhogen', 'linux-container-hardening'] },
-    { k: 'Windows en AD', rooms: ['windows-basis', 'eh-windows-ad-aanval', 'range-active-directory', 'active-directory-verdedigen'] },
-    { k: 'Netwerk', rooms: ['subnetting', 'range-pivoteren', 'netwerkbeveiliging-wifi', 'netwerk-forensie'] },
+    { k: 'Verkenning', rooms: ['netwerken-basis', 'verkenning-scannen', 'eh-dienst-enumeratie', 'osint-opsporing', 'osint-pivoting', 'eh-osint-recon', 'range-extern-aanvalsoppervlak', 'uitdaging-staging-subdomein'] },
+    { k: 'Web', rooms: ['hoe-het-web-werkt', 'owasp-top-10', 'webhacking-sqli', 'eh-webapp-pentest', 'eh-api-security', 'veilig-ontwikkelen-codereview', 'range-webshop-bugbounty', 'uitdaging-idor-factuur', 'uitdaging-reset-link'] },
+    { k: 'Linux', rooms: ['linux-basis', 'eh-linux-privesc', 'range-eerste-inbraak', 'range-rechten-verhogen', 'linux-container-hardening', 'range-dev-supply-chain'] },
+    { k: 'Windows en AD', rooms: ['windows-basis', 'eh-windows-ad-aanval', 'range-active-directory', 'active-directory-verdedigen', 'range-assumed-breach-ad'] },
+    { k: 'Netwerk', rooms: ['subnetting', 'range-pivoteren', 'netwerkbeveiliging-wifi', 'netwerk-forensie', 'eh-cloud-pentest', 'range-cloud-lek', 'uitdaging-lekkende-ci-log', 'eh-fysiek-wifi-social'] },
     { k: 'Crypto en wachtwoorden', rooms: ['cryptografie', 'wachtwoorden-kraken', 'crack-the-hash', 'rainbow-tables-salt', 'tls-pki'] },
     { k: 'Reverse engineering', rooms: ['reverse-engineering', 'decoderen-ctf', 'malware-analyse-basis'] },
     { k: 'Rapport en recht', rooms: ['eh-de-carriere', 'kwetsbaarheden-cvss', 'pentest-methodiek-rapportage', 'eh-bug-bounty-cvd', 'eh-capstone-glazen-huis'] },
@@ -31,9 +31,9 @@
   const MILESTONES = [
     { k: 'Fundament', cert: 'Basis', desc: 'Netwerken, web, Linux en Windows; je lab staat en je kent de regels.', rooms: ['eh-de-carriere', 'intro-cybersecurity', 'netwerken-basis', 'subnetting', 'hoe-het-web-werkt', 'linux-basis', 'windows-basis', 'eh-hacklab-methodiek'] },
     { k: 'Junior', cert: 'eJPT-niveau', desc: 'Verkennen, enumereren, een bekende webzwakte en een eerste inbraak in een lab.', rooms: ['verkenning-scannen', 'eh-dienst-enumeratie', 'owasp-top-10', 'webhacking-sqli', 'wachtwoorden-kraken', 'kwetsbaarheden-cvss', 'range-eerste-inbraak'] },
-    { k: 'Medior', cert: 'PNPT-niveau', desc: 'Webapps grondig, rechten verhogen, pivoteren, Active Directory en een rapport.', rooms: ['eh-webapp-pentest', 'eh-linux-privesc', 'range-rechten-verhogen', 'range-pivoteren', 'eh-windows-ad-aanval', 'range-active-directory', 'pentest-methodiek-rapportage'] },
-    { k: 'Gevorderd', cert: 'OSCP-niveau', desc: 'API\'s, hashes, reverse engineering, de volledige keten en de proefpentest, plus twintig machines op een oefenplatform.', rooms: ['eh-api-security', 'crack-the-hash', 'reverse-engineering', 'range-rood-vs-blauw', 'eh-capstone-glazen-huis'], machines: 20 },
-    { k: 'Specialist', cert: 'OSWE · CRTO · bug bounty', desc: 'Kies een richting: code lezen voor web, cloud, of AD als red teamer; en meld wat je vindt op de juiste manier.', rooms: ['eh-bug-bounty-cvd', 'veilig-ontwikkelen-codereview', 'cloudbeveiliging', 'active-directory-verdedigen', 'tls-pki'], machines: 50 },
+    { k: 'Medior', cert: 'PNPT-niveau', desc: 'Webapps grondig, rechten verhogen, pivoteren, Active Directory en een rapport.', rooms: ['eh-webapp-pentest', 'eh-linux-privesc', 'range-rechten-verhogen', 'range-pivoteren', 'eh-windows-ad-aanval', 'range-active-directory', 'pentest-methodiek-rapportage', 'eh-osint-recon', 'range-extern-aanvalsoppervlak'] },
+    { k: 'Gevorderd', cert: 'OSCP-niveau', desc: 'API\'s, hashes, reverse engineering, de volledige keten en de proefpentest, plus twintig machines op een oefenplatform.', rooms: ['eh-api-security', 'crack-the-hash', 'reverse-engineering', 'range-rood-vs-blauw', 'eh-capstone-glazen-huis', 'range-assumed-breach-ad', 'range-cloud-lek'], machines: 20 },
+    { k: 'Specialist', cert: 'OSWE · CRTO · bug bounty', desc: 'Kies een richting: code lezen voor web, cloud, of AD als red teamer; en meld wat je vindt op de juiste manier.', rooms: ['eh-bug-bounty-cvd', 'veilig-ontwikkelen-codereview', 'cloudbeveiliging', 'active-directory-verdedigen', 'tls-pki', 'eh-cloud-pentest', 'eh-fysiek-wifi-social', 'range-webshop-bugbounty', 'range-dev-supply-chain'], machines: 50 },
   ];
   const RANKS = [[0, 'Aspirant', 'Begin met De ethical hacker en richt je lab in.'], [0.1, 'Lab-rat', 'Je lab draait. Nu verkennen en enumereren.'], [0.3, 'Junior pentester', 'Je kunt een eerste doel aan. Verdiep je in web en rechten verhogen.'], [0.55, 'Pentester', 'De volledige keten zit erin. Werk aan AD, rapportage en volume.'], [0.8, 'Senior pentester', 'Proefpentest en specialisatie: kies je richting.'], [1, 'Red teamer', 'Alles in de dojo gedaan. Tijd voor echte opdrachten, binnen de regels.']];
   const CERTS = [['eJPT', 1], ['PNPT', 2], ['OSCP', 3], ['OSWE', 4], ['CRTO', 4], ['Bug bounty', 4]];

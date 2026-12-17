@@ -150,7 +150,10 @@ Het pad naar je eerste baan als pentester of bug bounty hunter, met een eigen da
 6. **Linux: rechten verhogen met een checklist** — sudo, SUID, capabilities, cron, PATH en de fix voor de beheerder.
 7. **Windows en Active Directory door de ogen van een aanvaller** — services, tokens, Kerberoasting en detectie.
 8. **Bug bounty en responsible disclosure** — scope lezen, een goed rapport en CVD in Nederland.
-9. **Proefpentest: Operatie Glazen Huis** — alle fasen in één opdracht, van scope tot rapport.
+9. **OSINT en passieve verkenning** — scope, certificaattransparantie, DNS, RDAP en ASN, Wayback, metadata, gelekte gegevens en een verkenningsrapport.
+10. **Cloud-pentest** — gedeelde verantwoordelijkheid, publieke opslag, gelekte sleutels, IAM-paden, IMDSv2 en wat de verdediger in CloudTrail en Entra ziet.
+11. **Fysiek, wifi en social engineering** — het juridisch kader, de autorisatiebrief, rogue access points herkennen, een campagne onder contract en resultaten zonder schuld.
+12. **Proefpentest: Operatie Glazen Huis** — alle fasen in één opdracht, van scope tot rapport.
 
 **Hacker HQ** bundelt: een dojo-rang en skill-radar, een certificeringsroute in vijf mijlpalen met doel en streefdatum, een **pentest-werkplek** (scope met live controle, hosts, bevindingen met CVSS, checklist per fase, rapport in Markdown), een **oefenlog** voor machines op Hack The Box, TryHackMe en andere platforms, een activiteitenkaart, en zestien tools, waaronder acht nieuwe: Nmap-commandobouwer, poort- en dienstenreferentie, scope-checker, security-header-check, entropie- en kraaktijdrekenaar, woordenlijst-generator, dork-bouwer en commandospiekbrief. Alles blijft in je browser en gaat mee in je back-up.
 
@@ -208,6 +211,11 @@ Een gesimuleerd doelwit in je browser: verken, vind een ingang, log in, verhoog 
 3. **Pivoteren** (★★★) — van de DMZ via een host met twee netwerkkaarten naar het interne net en de kroonjuwelen.
 4. **Active Directory-lite** (★★★★) — hoe één gestolen serviceaccount met te veel rechten het hele domein opent.
 5. **Rood tegen Blauw: Operatie Gelijkspel** (★★★★★) — eerst inbreken, daarna je eigen sporen terugvinden in de logs die je zojuist maakte.
+6. **Extern aanvalsoppervlak** — via certificaatlogs en DNS naar een vergeten stagingserver, een achtergebleven startwachtwoord en een schrijfbare cronjob.
+7. **Het cloudlek** — een gelekte back-up met sleutels, een pivot naar de CI-server en een deploy-sleutel naar productie.
+8. **Bug bounty: de webshop** — een IDOR in facturen en een beheer-API zonder autorisatie aantonen met je eigen testrecords, en netjes melden.
+9. **Supply chain** — een "verwijderd" geheim in de git-geschiedenis opent de pakketserver en de ondertekensleutel.
+10. **Assumed breach in Active Directory** — van gewone medewerker via loginscripts en een serviceaccount naar domeinbeheer, met tiering, LAPS en gMSA in de nabespreking.
 
 ### 🛡️ Game rooms: verdedigen onder druk
 Je staat in een incidentconsole terwijl de aanval doorgaat. De klok loopt mee met wat je doet, een verkeerde ingreep legt het bedrijf stil, en te laat ingrijpen kost schade. Elke leerling krijgt een eigen variant; na afloop volgt een nabespreking met ATT&CK-technieken en een walkthrough.
@@ -237,6 +245,10 @@ Geen uitleg en geen stappenplan: alleen een opdracht en het bewijs. De antwoorde
 16. **★★★ De wolk van de vertrekker**: Een ingenieursbureau ziet veel uploads vanaf één werkplek, kort nadat een projectleider zijn ontslag indiende.
 17. **★★★ Het nachtelijke setpoint**: In een drinkwaterzuivering gaat midden in de nacht het chlooralarm af.
 18. **★★★★ Stemmen uit het veen**: Voor een referendum over een windpark duiken tientallen boze inwoners op die nooit eerder iets zeiden.
+19. **★★ De factuur van een ander**: Een klant kon de factuur van een ander zien. Wie heeft er nog meer opgehaald, sinds wanneer, en moet het gemeld worden?
+20. **★★★ De lekkende buildlog**: Een openbare buildlog laat een registrytoken zien. Is het gebruikt, en naar welke image ga je terug?
+21. **★★ Het vergeten subdomein**: Reconstrueer het aanvalsoppervlak uit certificaatlogs en DNS, en prioriteer wat je vindt.
+22. **★★★ De vergiftigde resetlink**: Drie accounts overgenomen na een wachtwoordreset. Vind de oorzaak en het token dat nog open staat.
 
 ### 🏁 Eindopdracht
 1. **Mini-CTF: Operatie KoffieKlap** — breng alles samen in een afsluitende Capture The Flag met zes vlaggen.

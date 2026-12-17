@@ -2,7 +2,7 @@
 CS.registerRoom({
   id: 'eh-capstone-glazen-huis',
   path: 'ethical-hacker',
-  order: 9,
+  order: 20,
   title: 'Proefpentest: Operatie Glazen Huis',
   difficulty: 'Moeilijk',
   level: 'Gevorderd',
