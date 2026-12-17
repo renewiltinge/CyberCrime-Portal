@@ -67,7 +67,7 @@
     let svg = '<svg viewBox="-70 0 480 300" role="img" aria-labelledby="hqRadarT"><title id="hqRadarT">Skill-radar: voortgang per domein</title>';
     [0.25, 0.5, 0.75, 1].forEach((f) => { svg += '<polygon points="' + DOMAINS.map((d, i) => pt(i, f).join(',')).join(' ') + '" fill="none" stroke="var(--border)" stroke-width="1"/>'; });
     DOMAINS.forEach((d, i) => { const [x, y] = pt(i, 1); svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke="var(--border)" stroke-width="1"/>'; });
-    svg += '<polygon points="' + vals.map((v, i) => pt(i, Math.max(0.03, v)).join(',')).join(' ') + '" fill="var(--accent-soft)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';
+    svg += '<polygon points="' + vals.map((v, i) => pt(i, Math.max(0.03, v)).join(',')).join(' ') + '" fill="var(--accent-soft)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" class="hq-grow"/>';
     vals.forEach((v, i) => { const [x, y] = pt(i, Math.max(0.03, v)); svg += '<circle cx="' + x + '" cy="' + y + '" r="3.2" fill="' + (v >= 1 ? 'var(--good)' : 'currentColor') + '"/>'; });
     DOMAINS.forEach((d, i) => {
       const [x, y] = pt(i, 1.17); const anchor = Math.abs(x - cx) < 8 ? 'middle' : x > cx ? 'start' : 'end';
@@ -154,12 +154,14 @@
       el('p', { class: 'found-note', text: 'Elk goed antwoord in de dojo telt, en elke machine in je oefenlog telt drie keer. Een kwartier per dag wint van een hele zaterdag per maand.' })]);
   }
 
-  const HQ_TOOLS = [
-    ['nmapbuilder', 'radar', 'Nmap-commandobouwer'], ['portref', 'book', 'Poortreferentie'], ['cheatsheet', 'hq', 'Commandospiekbrief'], ['scope', 'target', 'Scope-checker'],
-    ['headers', 'question', 'Security-headers'], ['entropy', 'lock', 'Entropie en kraaktijd'], ['wordlist', 'note', 'Woordenlijst-generator'], ['dork', 'search', 'Dork-bouwer'],
-    ['cvss', 'chart', 'CVSS-calculator'], ['cyberchef', 'tools', 'CyberChef'], ['hashid', 'question', 'Hash-herkenner'], ['hashcrack', 'flag', 'Hash-kraker'],
-    ['jwt', 'link', 'JWT-inspecteur'], ['subnet', 'paths', 'Subnet-calculator'], ['url', 'link', 'URL-ontleder'], ['multidecode', 'reset', 'Multi-decoder'],
+  const TOOL_GROUPS = [
+    ['Voorbereiding en verkenning', [['scope', 'target', 'Scope-checker'], ['dork', 'search', 'Dork-bouwer'], ['nmapbuilder', 'radar', 'Nmap-commandobouwer'], ['nmapparse', 'chart', 'Nmap-uitvoer lezen'], ['subnet', 'paths', 'Subnet-calculator']]],
+    ['Enumeratie', [['portref', 'book', 'Poortreferentie'], ['cheatsheet', 'hq', 'Commandospiekbrief'], ['headers', 'question', 'Security-headers'], ['url', 'link', 'URL-ontleder']]],
+    ['Web en API', [['httpraw', 'link', 'HTTP-verzoek omzetten'], ['jwt', 'lock', 'JWT-inspecteur'], ['cyberchef', 'tools', 'CyberChef'], ['multidecode', 'reset', 'Multi-decoder']]],
+    ['Wachtwoorden en Active Directory', [['attackpath', 'paths', 'Aanvalspaden in AD'], ['pwaudit', 'chart', 'Wachtwoordaudit-analyse'], ['hashid', 'question', 'Hash-herkenner'], ['hashcrack', 'flag', 'Hash-kraker'], ['entropy', 'lock', 'Entropie en kraaktijd'], ['wordlist', 'note', 'Woordenlijst-generator']]],
+    ['Rapportage', [['cvss', 'chart', 'CVSS-calculator']]],
   ];
+  const HQ_TOOLS = TOOL_GROUPS.flatMap((g) => g[1]);
   const toolMeta = (type) => (A().toolbox().find((t) => t.type === type)) || { type, name: type, desc: '', cfg: {} };
 
   // ---- Dashboard -------------------------------------------------------
@@ -173,7 +175,7 @@
     wrap.append(A().crumbs([['Overzicht', '#/'], ['Hacker HQ']]));
     wrap.append(el('header', { class: 'hq-hero' }, [
       el('div', { class: 'hq-hero-main' }, [
-        el('div', { class: 'stamp', text: 'Tweede portaal · ethical hacker' }),
+        el('div', { class: 'stamp', text: ((hq().profile && hq().profile.company) || 'NineMinds') + ' · security operations' }),
         el('h1', {}, [CS.icon('hq', 26), el('span', { text: 'Hacker HQ' })]),
         el('p', { text: 'Je commandocentrum op weg naar een baan als ethical hacker. Hier zie je waar je staat, wat de volgende stap is, en heb je je gereedschap, je pentest-werkplek en je oefenlog bij elkaar. Alles blijft in je browser.' }),
       ]),
@@ -192,6 +194,32 @@
       el('div', { class: 's' }, [el('div', { class: 'n', text: String(machinesDone()) }), el('div', { class: 'l', text: 'machines in je oefenlog' })]),
       el('div', { class: 's' }, [el('div', { class: 'n', text: String(hq().eng.reduce((n, e) => n + (e.findings || []).length, 0)) }), el('div', { class: 'l', text: 'bevindingen in je werkplek' })]),
     ]));
+    const P = CS.hqPro;
+    // De ops-console: je status, getypt door de machine.
+    const brief = P ? P.briefing() : [];
+    if (P) {
+      const pr = P.profile(); const allF = hq().eng.flatMap((e) => e.findings || []);
+      const crit = allF.filter((f) => (+f.cvss || 0) >= 7 && (f.status || 'Open') === 'Open').length;
+      const dots = (k, n) => k + ' ' + '.'.repeat(Math.max(2, n - k.length)) + ' ';
+      const screen = el('div', { class: 'hq-ops', role: 'log', 'aria-label': 'Status' });
+      const host = (pr.company || 'NineMinds').toLowerCase().replace(/[^a-z0-9]+/g, '') + '-ops';
+      P.fx.type(screen, [
+        [{ t: (pr.consultant || 'operator').toLowerCase().split(' ')[0] + '@' + host, c: 'pr' }, { t: ' ~ $ ', c: 'dim' }, { t: 'status --vandaag' }],
+        [{ t: '[ ok ] ', c: 'ok' }, { t: dots('rang', 22) }, { t: c.rank[1] + ' · ' + Math.round(c.p * 100) + '% carrièreroute' }],
+        [{ t: c.next ? '[ >> ] ' : '[ ok ] ', c: c.next ? 'dim' : 'ok' }, { t: dots('volgende missie', 22) }, c.next ? { t: c.next.title, href: '#/room/' + c.next.id } : { t: 'route afgerond' }],
+        [{ t: crit ? '[ !! ] ' : '[ ok ] ', c: crit ? 'bad' : 'ok' }, { t: dots('open bevindingen', 22) }, { t: allF.length + ' totaal' + (crit ? ' · ' + crit + ' kritiek of hoog open' : '') }],
+        [{ t: '[ ok ] ', c: 'ok' }, { t: dots('oefenlog', 22) }, { t: machinesDone() + ' machines' }],
+        [{ t: brief.length ? '[ >> ] ' : '[ ok ] ', c: 'dim' }, { t: dots('briefing', 22) }, { t: brief.length ? brief.length + ' acties, de eerste: ' + brief[0].title.toLowerCase() : 'niets dringends' }],
+        [{ t: (pr.consultant || 'operator').toLowerCase().split(' ')[0] + '@' + host, c: 'pr' }, { t: ' ~ $ ', c: 'dim' }],
+      ], 'dash');
+      wrap.append(screen);
+      wrap.querySelectorAll('.hq-stats .n, .hq-rank .num').forEach((n) => P.fx.countUp(n));
+      // Briefing
+      const bl = el('ol', { class: 'hq-brief' });
+      brief.slice(0, 4).forEach((b, i) => bl.append(el('li', { class: b.prio >= 90 ? 'urgent' : '' }, [el('span', { class: 'no', text: String(i + 1).padStart(2, '0') }), el('div', {}, [el('h3', { text: b.title }), el('p', { text: b.text })]), el('a', { class: 'btn small' + (i === 0 ? ' primary' : ''), href: b.href }, [el('span', { text: b.label }), CS.icon('arrowRight', 14)])])));
+      if (!brief.length) bl.append(el('li', {}, [el('span', { class: 'no', text: '—' }), el('div', {}, [el('h3', { text: 'Alles op orde' }), el('p', { text: 'Geen open acties. Kies een machine of een uitdaging.' })])]));
+      wrap.append(section('Briefing van vandaag', 'Wat nu het meeste oplevert, op volgorde. Regels uit de praktijk van een pentester.', bl));
+    }
 
     // Lesstof
     const list = el('ol', { class: 'pathlist' });
@@ -209,9 +237,14 @@
     wrap.append(section('Certificeringsroute', 'Vijf mijlpalen van basis tot specialist. De niveaus volgen de stof van bekende praktijkexamens; de dojo geeft zelf geen certificaat.', el('div', { class: 'hq-cols wide-left' }, [roadmap(), el('div', {}, [el('h3', { class: 'hq-h3', text: 'Jouw doel' }), goalBlock()])])));
 
     // Gereedschap
-    const grid = el('div', { class: 'practice-grid hq-tools' });
-    HQ_TOOLS.forEach(([type, icon, name]) => { const m = toolMeta(type); grid.append(el('a', { class: 'tile', href: '#/hq/tool/' + type }, [CS.icon(icon, 20), el('div', {}, [el('h3', { text: name }), el('p', { text: m.desc })])])); });
-    wrap.append(section('Gereedschap', 'De tools van een pentester, als lab in je browser. Er gaat niets het netwerk op.', grid));
+    const grid = el('div', {});
+    TOOL_GROUPS.forEach(([gname, tools]) => {
+      grid.append(el('h3', { class: 'hq-h3 hq-toolgroup', text: gname }));
+      const g = el('div', { class: 'practice-grid hq-tools' });
+      tools.forEach(([type, icon, name]) => { const m = toolMeta(type); g.append(el('a', { class: 'tile', href: '#/hq/tool/' + type }, [CS.icon(icon, 20), el('div', {}, [el('h3', { text: name }), el('p', { text: m.desc })])])); });
+      grid.append(g);
+    });
+    wrap.append(section('Gereedschap', HQ_TOOLS.length + ' tools op volgorde van een opdracht. Alles draait in je browser; er gaat niets het netwerk op.', grid));
 
     // Werkplek en oefenlog
     const engs = hq().eng;
@@ -225,7 +258,9 @@
         hq().log.slice(-3).reverse().map((x) => el('div', { class: 'hq-mini' }, [el('span', { text: x.name + ' · ' + x.platform }), el('span', { class: 'num', text: x.date || '' })])),
         el('a', { class: 'btn', href: '#/hq/oefenlog' }, [el('span', { text: 'Naar het oefenlog' }), CS.icon('arrowRight', 16)])].flat()),
     ]);
-    wrap.append(section('Werkplek en oefenlog', 'Werk als een professional: notities, bewijs en een rapport.', wp));
+    const lastE = engs[engs.length - 1];
+    if (lastE && CS.hqPro && (lastE.hosts || []).length) wp.append(el('div', { class: 'hq-screen hq-span' }, [el('div', { class: 'stamp', text: 'Netwerkkaart · ' + lastE.name }), CS.hqPro.netmap(lastE)]));
+    wrap.append(section('Werkplek en oefenlog', 'Werk als een professional: notities, bewijs en een rapport op naam van ' + ((hq().profile && hq().profile.company) || 'NineMinds') + '.', el('div', {}, [wp, el('div', { class: 'hq-links' }, [el('a', { class: 'btn', href: '#/hq/bedrijf' }, [CS.icon('user', 16), el('span', { text: 'Bedrijfsprofiel' })])])])));
     wrap.append(section('Activiteit', 'De laatste twintig weken.', heatmap()));
 
     const RES = [
@@ -245,6 +280,7 @@
     root.append(wrap);
     A().renderFooter(root);
     window.scrollTo(0, 0);
+    if (CS.hqPro) CS.hqPro.fx.reveal(wrap);
   }
 
   // ---- Losse tool ------------------------------------------------------
@@ -313,6 +349,15 @@
     const runTest = () => { const t = testIn.value.trim(); testOut.innerHTML = ''; if (!t) return; const r = CS.hackerData.checkScope(e.scope, t); testOut.append(el('span', { class: 'hq-verdict ' + (r.ok ? 'ok' : 'no') }, [CS.icon(r.ok ? 'check' : 'cross', 15), el('span', { text: (r.ok ? 'In scope. ' : 'Buiten scope. ') + r.why })])); };
     scopeTa.addEventListener('input', () => { e.scope = scopeTa.value.split('\n').map((x) => x.trim()).filter(Boolean); save(); runTest(); });
     testIn.addEventListener('input', runTest);
+    const fld = (k, l, type, opts) => {
+      const n = type === 'select' ? el('select', { 'aria-label': l }, opts.map(([v, t]) => el('option', { value: v, text: t, selected: e[k] === v }))) : el('input', { type: type || 'text', value: e[k] || '', 'aria-label': l });
+      n.addEventListener('change', () => { e[k] = n.value.trim(); save(); });
+      return el('div', {}, [el('label', { text: l }), n]);
+    };
+    wrap.append(section('Opdracht', 'Wat in de opdrachtbevestiging komt.', el('div', { class: 'hq-fields' }, [
+      fld('client', 'Opdrachtgever'), fld('type', 'Soort test', 'select', [['', 'Kies…'], ['black', 'Black box'], ['grey', 'Grey box'], ['white', 'White box']]),
+      fld('from', 'Testvenster vanaf', 'date'), fld('to', 'Testvenster tot en met', 'date'), fld('srcip', 'Jouw bron-IP'), fld('contact', 'Contact opdrachtgever'), fld('emergency', 'Nummer bij een incident'),
+    ])));
     wrap.append(section('Scope', 'Wat mag, en wat uitdrukkelijk niet.', el('div', { class: 'hq-cols' }, [el('div', {}, [scopeTa]), el('div', {}, [testIn, testOut])])));
 
     // Hosts
@@ -329,14 +374,20 @@
         el('button', { class: 'btn small', onclick: () => { e.hosts.push({}); save(); drawHosts(); } }, [CS.icon('plus', 16), el('span', { text: 'Host toevoegen' })]));
     }
     drawHosts();
-    wrap.append(section('Hosts', 'Wat je vond, per machine.', hostBox));
+    wrap.append(section('Hosts', 'Wat je vond, per machine. Of importeer een scan met Nmap-uitvoer lezen.', el('div', {}, [hostBox, el('a', { class: 'btn small', href: '#/hq/tool/nmapparse', style: 'margin-top:8px' }, [CS.icon('download', 16), el('span', { text: 'Nmap-scan importeren' })])])));
+    if (CS.hqPro) {
+      const mapBox = el('div', {});
+      const drawMap = () => { mapBox.innerHTML = ''; mapBox.append(el('div', { class: 'hq-screen' }, CS.hqPro.netmap(e)), el('h3', { class: 'hq-h3', style: 'margin-top:22px', text: 'Risico per host' }), CS.hqPro.riskGrid(e)); };
+      drawMap();
+      wrap.append(section('Netwerkkaart en risico', 'Je hosts en hun ernstigste bevinding, live.', el('div', {}, [mapBox, el('button', { class: 'btn small', style: 'margin-top:10px', onclick: drawMap }, [CS.icon('reset', 14), el('span', { text: 'Ververs' })])])));
+    }
 
     // Bevindingen
     const fBox = el('div', {});
     function drawFindings() {
       fBox.innerHTML = '';
       const counts = {}; e.findings.forEach((f) => { const s = SEV(+f.cvss || 0); counts[s] = (counts[s] || 0) + 1; });
-      fBox.append(el('div', { class: 'stat-row', style: 'margin-top:0' }, ['Kritiek', 'Hoog', 'Middel', 'Laag', 'Info'].map((s) => A().stat(String(counts[s] || 0), s))));
+      fBox.append(CS.hqPro && e.findings.length ? CS.hqPro.sevBar(e.findings) : el('div', { class: 'stat-row', style: 'margin-top:0' }, ['Kritiek', 'Hoog', 'Middel', 'Laag', 'Info'].map((s) => A().stat(String(counts[s] || 0), s))));
       e.findings.slice().sort((a, b) => (+b.cvss || 0) - (+a.cvss || 0)).forEach((f) => {
         const card = el('div', { class: 'hq-finding' });
         const inp = (k, ph, area) => { const n = el(area ? 'textarea' : 'input', area ? { rows: '3', placeholder: ph, 'aria-label': ph } : { type: 'text', placeholder: ph, 'aria-label': ph, value: f[k] || '' }); if (area) n.value = f[k] || ''; n.addEventListener('change', () => { f[k] = n.value; save(); if (k === 'cvss') drawFindings(); }); return n; };
@@ -380,7 +431,9 @@
     const cp = el('button', { class: 'btn' }, [CS.icon('copy', 16), el('span', { text: 'Kopieer' })]); cp.addEventListener('click', () => CS.copyText(md(), cp.lastChild));
     const show = el('button', { class: 'btn', text: 'Voorbeeld tonen', onclick: () => { pre.textContent = md(); pre.style.display = 'block'; } });
     pre.style.display = 'none';
-    wrap.append(section('Rapport', 'Managementsamenvatting, scope, bevindingen op ernst en de afgevinkte methodiek, in Markdown.', el('div', {}, [el('div', { class: 'hq-links' }, [dl, cp, show]), pre])));
+    const pro = el('div', { class: 'hq-links' }, [el('a', { class: 'btn primary', href: '#/hq/rapport/' + e.id }, [CS.icon('seal', 16), el('span', { text: 'Rapport in huisstijl (pdf)' })]), el('a', { class: 'btn', href: '#/hq/roe/' + e.id }, [CS.icon('note', 16), el('span', { text: 'Opdrachtbevestiging' })])]);
+    dl.classList.remove('primary');
+    wrap.append(section('Rapport', 'Een rapport op naam van ' + ((hq().profile && hq().profile.company) || 'NineMinds') + ' met voorblad, risico-overzicht en netwerkkaart, of de ruwe versie in Markdown.', el('div', {}, [pro, el('div', { class: 'hq-links' }, [dl, cp, show]), pre])));
     wrap.append(el('div', { class: 'hq-links', style: 'margin-top:40px' }, [el('a', { class: 'btn', href: '#/hq/werkplek' }, [CS.icon('arrowLeft', 16), el('span', { text: 'Alle opdrachten' })]),
       el('button', { class: 'btn ghost', onclick: () => { if (confirm('Opdracht "' + e.name + '" helemaal verwijderen?')) { h.eng.splice(h.eng.indexOf(e), 1); save(); A().go('#/hq/werkplek'); } } }, [CS.icon('trash', 16), el('span', { text: 'Opdracht verwijderen' })])]));
     root.append(wrap); A().renderFooter(root); window.scrollTo(0, 0);
@@ -437,11 +490,15 @@
   }
 
   CS.renderHQ = function (h) {
-    const m = h.match(/^#\/hq\/(werkplek|oefenlog|tool)(?:\/(.+))?$/);
+    const m = h.match(/^#\/hq\/(werkplek|oefenlog|tool|bedrijf|rapport|roe)(?:\/(.+))?$/);
+    const P = CS.hqPro;
     if (!m) renderDash();
+    else if (m[1] === 'bedrijf' && P) P.renderProfile();
+    else if (m[1] === 'rapport' && P) P.renderReport(decodeURIComponent(m[2] || ''));
+    else if (m[1] === 'roe' && P) P.renderRoE(decodeURIComponent(m[2] || ''));
     else if (m[1] === 'werkplek') renderWerkplek(m[2] ? decodeURIComponent(m[2]) : null);
     else if (m[1] === 'oefenlog') renderLog();
     else renderTool(decodeURIComponent(m[2] || 'nmapbuilder'));
   };
-  CS.hq = { career, DOMAINS, MILESTONES };
+  CS.hq = { career, DOMAINS, MILESTONES, PHASES, SEV };
 })();

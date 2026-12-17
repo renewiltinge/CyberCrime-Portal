@@ -81,6 +81,9 @@ ${safeJs(read('assets/js/hacker-labs.js'))}
 <script>
 ${safeJs(read('assets/js/hq.js'))}
 </script>
+<script>
+${safeJs(read('assets/js/hq-pro.js'))}
+</script>
 ${roomScripts}
 <script>CS.boot();</script>
 `;

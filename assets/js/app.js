@@ -1362,6 +1362,10 @@
     { type: 'entropy', name: 'Entropie- en kraaktijdrekenaar', desc: 'Shannon-entropie, zoekruimte en kraaktijd per hash-algoritme op een moderne GPU.', cfg: { value: 'Zomer2024!' } },
     { type: 'wordlist', name: 'Woordenlijst-generator', desc: 'Kandidaten maken uit trefwoorden met regels, voor een bevoegde wachtwoordaudit.', cfg: { words: ['bakkerij', 'jansen', 'utrecht'] } },
     { type: 'dork', name: 'Dork-bouwer', desc: 'Zoekmachinequery\'s voor passieve OSINT op je eigen of een in-scope domein.', cfg: { domain: 'voorbeeld.nl' } },
+    { type: 'nmapparse', name: 'Nmap-uitvoer lezen', desc: 'Plak normale, grepbare of XML-uitvoer: overzicht per host, volgende stappen per dienst, en importeren in je werkplek.', cfg: {} },
+    { type: 'attackpath', name: 'Aanvalspaden in AD', desc: 'Relaties als graaf: het kortste pad naar Domain Admins, de knelpunten, en welke relatie je verbreekt.', cfg: {} },
+    { type: 'pwaudit', name: 'Wachtwoordaudit-analyse', desc: 'Statistiek over gekraakte wachtwoorden uit een audit: lengte, basiswoorden, maskers en beleidsadvies.', cfg: {} },
+    { type: 'httpraw', name: 'HTTP-verzoek omzetten', desc: 'Een ruw verzoek uit Burp naar curl, Python of fetch, met geheimen weggelakt voor je rapport.', cfg: {} },
     { type: 'cheatsheet', name: 'Commandospiekbrief', desc: 'Doorzoekbare commando\'s per fase, met jouw doel-IP er al in ingevuld.', cfg: {} },
     { type: 'password', name: 'Wachtwoord-analyse', desc: 'Live de sterkte en kraaktijd van een wachtwoord zien.', cfg: {} },
     { type: 'subnet', name: 'Subnet-calculator', desc: 'Subnetten uitrekenen en oefenvragen genereren.', cfg: {} },
@@ -2170,7 +2174,7 @@
   CS.routes = ROUTES;
   // Hacker HQ (assets/js/hacker.js) bouwt op dezelfde voortgang en bouwstenen.
   CS.api = { rooms: () => ROOMS, paths: PATHS, routes: ROUTES, pathRooms, roomDone, roomProgress, roomQuestionCount, roomAnsweredCount,
-    store: () => STATE, save: saveState, go, crumbs, pageHead, homeSection, renderFooter, meterLine, stat, fmtMinutes, toolbox: () => TOOLBOX };
+    store: () => STATE, save: saveState, srsDue, go, crumbs, pageHead, homeSection, renderFooter, meterLine, stat, fmtMinutes, toolbox: () => TOOLBOX };
   function route() {
     const h = location.hash || '#/';
     closeSearch();

@@ -13,8 +13,8 @@ const url = 'file://' + path.join(__dirname, '..', 'index.html');
     p.on('console', (m) => { if (m.type() === 'error') errs.push(tag + ' console ' + m.text()); });
     await p.goto(url + '#/', { waitUntil: 'networkidle' });
     
-    const hrefs = ['#/hq', '#/hq/werkplek', '#/hq/oefenlog', '#/tools'];
-    for (const t of ['nmapbuilder','portref','cheatsheet','scope','headers','entropy','wordlist','dork','cvss','cyberchef','hashid','hashcrack','jwt','subnet','url','multidecode']) hrefs.push('#/hq/tool/' + t);
+    const hrefs = ['#/hq', '#/hq/werkplek', '#/hq/oefenlog', '#/hq/bedrijf', '#/tools'];
+    for (const t of ['nmapbuilder','portref','cheatsheet','scope','headers','entropy','wordlist','dork','cvss','cyberchef','hashid','hashcrack','jwt','subnet','url','multidecode','nmapparse','attackpath','pwaudit','httpraw']) hrefs.push('#/hq/tool/' + t);
     for (const hsh of hrefs) {
       await p.goto(url + hsh); await p.waitForTimeout(150);
       const sw = await p.evaluate(() => document.documentElement.scrollWidth);
@@ -30,6 +30,25 @@ const url = 'file://' + path.join(__dirname, '..', 'index.html');
     await p.click('text=Bevinding toevoegen'); await p.fill('input[aria-label="7.5"]', '9.8'); await p.press('input[aria-label="7.5"]', 'Tab');
     await p.click('text=Voorbeeld tonen'); const rep = await p.textContent('.hq-report'); if (!/1 kritiek/.test(rep)) errs.push('report wrong: ' + rep.slice(0, 300));
     
+    // professionele laag: rapport, opdrachtbevestiging, netwerkkaart en de nieuwe tools
+    const eid = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('nineminds-cyber-dojo-v1') || '{}'); const es = (s.hq && s.hq.eng) || []; return es.length ? es[es.length - 1].id : null; });
+    if (!eid) errs.push(tag + ' geen opdracht-id gevonden');
+    for (const r of ['rapport', 'roe']) {
+      await p.goto(url + '#/hq/' + r + '/' + eid); await p.waitForTimeout(150);
+      if (!(await p.$('.nm-doc'))) errs.push(tag + ' geen document op ' + r);
+      const sw = await p.evaluate(() => document.documentElement.scrollWidth); if (sw > w + 1) errs.push(tag + ' horizontal scroll ' + r + ' ' + sw);
+    }
+    await p.goto(url + '#/hq/rapport/' + eid); if (!/kritiek/i.test(await p.textContent('.nm-doc'))) errs.push(tag + ' rapport mist de ernst');
+    await p.goto(url + '#/hq/tool/nmapparse'); await p.waitForTimeout(150);
+    if (!(await p.$('.hq-ports, .hq-nhost'))) errs.push(tag + ' nmapparse toont geen hosts');
+    const imp = await p.$('.hq-import button'); if (imp) { await imp.click(); await p.waitForTimeout(100); } else errs.push(tag + ' geen importknop');
+    await p.goto(url + '#/hq/werkplek/' + eid); await p.waitForTimeout(200);
+    if (!(await p.$('.hq-netmap .host'))) errs.push(tag + ' netwerkkaart zonder hosts na import');
+    await p.goto(url + '#/hq/tool/attackpath'); await p.waitForTimeout(150);
+    if (!/stap/i.test(await p.textContent('.hq-pathres'))) errs.push(tag + ' aanvalspad zonder resultaat');
+    await p.goto(url + '#/hq/tool/httpraw'); await p.waitForTimeout(150);
+    const red = await p.$('input[type=checkbox]'); if (red) { await red.check(); await p.waitForTimeout(80); }
+    const code = await p.textContent('.hq-code'); if (/eyJ[A-Za-z0-9]{10,}/.test(code)) errs.push(tag + ' httpraw lekt het token: ' + code.slice(0, 200));
     await p.goto(url + '#/hq/oefenlog'); await p.fill('input[aria-label="Naam"]', 'Lame'); await p.click('button:has-text("Toevoegen")'); await p.waitForTimeout(100);
     await p.goto(url + '#/hq/tool/nmapbuilder'); 
     await p.goto(url + '#/hq/tool/headers'); 
