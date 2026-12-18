@@ -159,6 +159,8 @@ Het pad naar je eerste baan als pentester of bug bounty hunter, met een eigen da
 
 HQ is ook de werkplek van **NineMinds** ([ADR-0006](docs/adr/0006-hq-als-werkplek-van-nineminds.md)): een ops-console met een briefing van vandaag, een bedrijfsprofiel (`#/hq/bedrijf`), per opdracht een live netwerkkaart en risicoraster, een **rapport penetratietest** en een **opdrachtbevestiging met vrijwaring** in huisstijl (afdrukbaar als pdf), en vier extra tools: Nmap-uitvoer lezen (met import in de werkplek), aanvalspaden in AD (kortste pad en knelpunten), wachtwoordaudit-analyse en HTTP-verzoek omzetten (met geheimen weggelakt).
 
+Zeven geavanceerde tools voor verkenning, web en rapportage: **subdomeinen uit certificaatlogs** (crt.sh-export ordenen), **SPF-, DMARC- en DKIM-check** (hoe makkelijk is spoofen), **geheimen-scanner** (sleutels en tokens in code en logs, gemaskeerd), **CSP-evaluator**, **cookie-audit**, **antwoorden vergelijken** (verraadt een loginpagina of een gebruiker bestaat?) en **kwetsbaarheden prioriteren** (CVSS, EPSS, KEV en blootstelling, met een spreidingsplot). Ze analyseren en verklaren; ze maken geen aanvalsstrings.
+
 **AI-mentor** (`#/hq/mentor`, [ADR-0007](docs/adr/0007-ai-mentor.md)): Claude als reviewer, docent en coach. Laat een bevinding beoordelen, de managementsamenvatting schrijven (over te nemen in het rapport), een hint geven bij een vraag in een room zonder het antwoord te verklappen, een writeup maken van je oefenlog, of spar over je loopbaan. De mentor loopt via je eigen Cloudflare Worker in [`mentor/`](mentor/README.md), zodat de API-sleutel nooit in de browser staat; installeren kost ongeveer tien minuten, gebruik meestal een paar cent per vraag.
 
 ### 🔎 Tactisch analist cybercrime

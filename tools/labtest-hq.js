@@ -14,7 +14,7 @@ const url = 'file://' + path.join(__dirname, '..', 'index.html');
     await p.goto(url + '#/', { waitUntil: 'networkidle' });
     
     const hrefs = ['#/hq', '#/hq/werkplek', '#/hq/oefenlog', '#/hq/bedrijf', '#/tools'];
-    for (const t of ['nmapbuilder','portref','cheatsheet','scope','headers','entropy','wordlist','dork','cvss','cyberchef','hashid','hashcrack','jwt','subnet','url','multidecode','nmapparse','attackpath','pwaudit','httpraw']) hrefs.push('#/hq/tool/' + t);
+    for (const t of ['nmapbuilder','portref','cheatsheet','scope','headers','entropy','wordlist','dork','cvss','cyberchef','hashid','hashcrack','jwt','subnet','url','multidecode','nmapparse','attackpath','pwaudit','httpraw','ctrecon','mailauth','secretscan','cspaudit','cookieaudit','respdiff','vulnprio']) hrefs.push('#/hq/tool/' + t);
     for (const hsh of hrefs) {
       await p.goto(url + hsh); await p.waitForTimeout(150);
       const sw = await p.evaluate(() => document.documentElement.scrollWidth);
@@ -50,6 +50,28 @@ const url = 'file://' + path.join(__dirname, '..', 'index.html');
     await p.goto(url + '#/hq/tool/httpraw'); await p.waitForTimeout(150);
     const red = await p.$('input[type=checkbox]'); if (red) { await red.check(); await p.waitForTimeout(80); }
     const code = await p.textContent('.hq-code'); if (/eyJ[A-Za-z0-9]{10,}/.test(code)) errs.push(tag + ' httpraw lekt het token: ' + code.slice(0, 200));
+    const labText = async (exclude) => p.evaluate((ex) => { const n = document.querySelector('.lab').cloneNode(true); if (ex) n.querySelectorAll(ex).forEach((x) => x.remove()); return n.textContent; }, exclude);
+    const expect = async (tool, needles, exclude) => { await p.goto(url + '#/hq/tool/' + tool); await p.waitForTimeout(150); const t = await labText(exclude); needles.forEach((n) => { if (!t.includes(n)) errs.push(tag + ' ' + tool + ' mist "' + n + '"'); }); return t; };
+    await expect('ctrecon', ['api-staging.glazenhuis.nm.lab', 'Wildcards (2)', 'CT-logs zijn passief']);
+    await p.fill('.lab input[type=text]', 'vpn'); await p.waitForTimeout(80);
+    if ((await p.$$('.lab tbody tr')).length !== 1) errs.push(tag + ' ctrecon-filter op vpn geeft niet precies 1 rij');
+    await expect('mailauth', ['Spoofen van glazenhuis.nm.lab', '2 SPF-records', 'RSA ongeveer 1024 bit']);
+    if ((await p.textContent('.hq-grade .g')).trim() !== 'F') errs.push(tag + ' mailauth geeft geen F voor het zwakke demodomein');
+    const ss = await expect('secretscan', ['Stripe-sleutel', 'sk_l****', 'Voorbeeld', 'Rapportregel kopiëren'], 'textarea');
+    if (ss.includes('Zomer2026!Glas')) errs.push(tag + ' secretscan toont een volledig wachtwoord');
+    await expect('cspaudit', ['Gedeelde host https://cdnjs.cloudflare.com']);
+    if ((await p.textContent('.hq-grade .g')).trim() !== 'F') errs.push(tag + ' cspaudit geeft geen F voor de zwakke demo');
+    await p.click('text=Voorbeeld: strikte nonce-policy'); await p.waitForTimeout(80);
+    if ((await p.textContent('.hq-grade .g')).trim() !== 'A') errs.push(tag + ' cspaudit geeft geen A voor de strikte policy');
+    await expect('cookieaudit', ['j.jansen@example.com', 'subdomain takeover']);
+    await p.goto(url + '#/hq/tool/respdiff'); await p.waitForTimeout(150);
+    if (!(await p.textContent('.hq-pathres')).includes('verraden of een gebruiker bestaat')) errs.push(tag + ' respdiff ziet het lek niet');
+    await p.click('text=Na herstel'); await p.waitForTimeout(80);
+    if (!(await p.textContent('.hq-pathres')).includes('niet van elkaar te onderscheiden')) errs.push(tag + ' respdiff na herstel klopt niet');
+    await p.goto(url + '#/hq/tool/vulnprio'); await p.waitForTimeout(150);
+    if ((await p.$$('.hq-table tbody tr')).length !== 9) errs.push(tag + ' vulnprio heeft geen 9 rijen');
+    if (!(await p.$('svg[role="img"][aria-label^="Spreidingsplot"]'))) errs.push(tag + ' vulnprio zonder spreidingsplot');
+    if (!(await p.textContent('.hq-table tbody tr td:nth-child(2) strong')).includes('Log4Shell')) errs.push(tag + ' vulnprio zet Log4Shell niet bovenaan');
     await p.goto(url + '#/hq/oefenlog'); await p.fill('input[aria-label="Naam"]', 'Lame'); await p.click('button:has-text("Toevoegen")'); await p.waitForTimeout(100);
     await p.goto(url + '#/hq/tool/nmapbuilder'); 
     await p.goto(url + '#/hq/tool/headers'); 

@@ -155,11 +155,11 @@
   }
 
   const TOOL_GROUPS = [
-    ['Voorbereiding en verkenning', [['scope', 'target', 'Scope-checker'], ['dork', 'search', 'Dork-bouwer'], ['nmapbuilder', 'radar', 'Nmap-commandobouwer'], ['nmapparse', 'chart', 'Nmap-uitvoer lezen'], ['subnet', 'paths', 'Subnet-calculator']]],
-    ['Enumeratie', [['portref', 'book', 'Poortreferentie'], ['cheatsheet', 'hq', 'Commandospiekbrief'], ['headers', 'question', 'Security-headers'], ['url', 'link', 'URL-ontleder']]],
-    ['Web en API', [['httpraw', 'link', 'HTTP-verzoek omzetten'], ['jwt', 'lock', 'JWT-inspecteur'], ['cyberchef', 'tools', 'CyberChef'], ['multidecode', 'reset', 'Multi-decoder']]],
+    ['Voorbereiding en verkenning', [['scope', 'target', 'Scope-checker'], ['dork', 'search', 'Dork-bouwer'], ['ctrecon', 'radar', 'Subdomeinen uit CT-logs'], ['mailauth', 'question', 'SPF, DMARC en DKIM'], ['nmapbuilder', 'radar', 'Nmap-commandobouwer'], ['nmapparse', 'chart', 'Nmap-uitvoer lezen'], ['subnet', 'paths', 'Subnet-calculator']]],
+    ['Enumeratie', [['portref', 'book', 'Poortreferentie'], ['cheatsheet', 'hq', 'Commandospiekbrief'], ['headers', 'question', 'Security-headers'], ['url', 'link', 'URL-ontleder'], ['secretscan', 'lock', 'Geheimen-scanner']]],
+    ['Web en API', [['httpraw', 'link', 'HTTP-verzoek omzetten'], ['jwt', 'lock', 'JWT-inspecteur'], ['cyberchef', 'tools', 'CyberChef'], ['multidecode', 'reset', 'Multi-decoder'], ['cspaudit', 'question', 'CSP-evaluator'], ['cookieaudit', 'lock', 'Cookie-audit'], ['respdiff', 'chart', 'Antwoorden vergelijken']]],
     ['Wachtwoorden en Active Directory', [['attackpath', 'paths', 'Aanvalspaden in AD'], ['pwaudit', 'chart', 'Wachtwoordaudit-analyse'], ['hashid', 'question', 'Hash-herkenner'], ['hashcrack', 'flag', 'Hash-kraker'], ['entropy', 'lock', 'Entropie en kraaktijd'], ['wordlist', 'note', 'Woordenlijst-generator']]],
-    ['Rapportage', [['cvss', 'chart', 'CVSS-calculator']]],
+    ['Rapportage', [['cvss', 'chart', 'CVSS-calculator'], ['vulnprio', 'flag', 'Kwetsbaarheden prioriteren']]],
   ];
   const HQ_TOOLS = TOOL_GROUPS.flatMap((g) => g[1]);
   const toolMeta = (type) => (A().toolbox().find((t) => t.type === type)) || { type, name: type, desc: '', cfg: {} };

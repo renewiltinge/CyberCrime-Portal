@@ -443,7 +443,7 @@
       const c = CS.hq.career();
       home.append(homeSection('Tweede portaal: Hacker HQ', 'Voor wie ethical hacker wil worden.', el('a', { class: 'hq-banner', href: '#/hq' }, [
         el('span', { class: 'glyph' }, CS.icon('hq', 26)),
-        el('div', {}, [el('h3', { text: 'Je commandocentrum als ethical hacker' }), el('p', { text: 'Carrièrerang, skill-radar, certificeringsroute van eJPT tot OSCP, een pentest-werkplek met rapportexport, een oefenlog en zestien tools.' })]),
+        el('div', {}, [el('h3', { text: 'Je commandocentrum als ethical hacker' }), el('p', { text: 'Carrièrerang, skill-radar, certificeringsroute van eJPT tot OSCP, een pentest-werkplek met rapportexport, een oefenlog en 27 tools.' })]),
         el('div', { class: 'prog' }, [el('span', { class: 'stamp', text: c.rank[1] }), meterLine(c.p, c.p >= 1), el('span', { class: 'num', text: Math.round(c.p * 100) + '%' })]),
         el('span', { class: 'go' }, CS.icon('arrowRight', 20)),
       ]), 'hq'));
@@ -1367,6 +1367,13 @@
     { type: 'nmapparse', name: 'Nmap-uitvoer lezen', desc: 'Plak normale, grepbare of XML-uitvoer: overzicht per host, volgende stappen per dienst, en importeren in je werkplek.', cfg: {} },
     { type: 'attackpath', name: 'Aanvalspaden in AD', desc: 'Relaties als graaf: het kortste pad naar Domain Admins, de knelpunten, en welke relatie je verbreekt.', cfg: {} },
     { type: 'pwaudit', name: 'Wachtwoordaudit-analyse', desc: 'Statistiek over gekraakte wachtwoorden uit een audit: lengte, basiswoorden, maskers en beleidsadvies.', cfg: {} },
+    { type: 'ctrecon', name: 'Subdomeinen uit certificaatlogs', desc: 'Een crt.sh-export of hostlijst ordenen: unieke hosts, wildcards, interessante namen en wat verlopen is.', cfg: {} },
+    { type: 'mailauth', name: 'SPF-, DMARC- en DKIM-check', desc: 'TXT-records lezen: hoe makkelijk kan iemand mail uit naam van dit domein vervalsen, en wat moet er beter?', cfg: {} },
+    { type: 'secretscan', name: 'Geheimen-scanner', desc: 'Sleutels, tokens en wachtwoorden vinden in code, logs en bundels, gemaskeerd en met herstel per vondst.', cfg: {} },
+    { type: 'cspaudit', name: 'CSP-evaluator', desc: 'Een Content-Security-Policy beoordelen per directive, met een strengere policy als voorstel.', cfg: {} },
+    { type: 'cookieaudit', name: 'Cookie-audit', desc: 'Set-Cookie-regels nalopen op Secure, HttpOnly, SameSite, domein, prefixen en wat er in de waarde lekt.', cfg: {} },
+    { type: 'respdiff', name: 'Antwoorden vergelijken', desc: 'Twee HTTP-antwoorden naast elkaar: verraden status, lengte, tekst of timing of een gebruiker bestaat?', cfg: {} },
+    { type: 'vulnprio', name: 'Kwetsbaarheden prioriteren', desc: 'CVSS, EPSS, KEV en blootstelling samen tot een volgorde die je kunt uitleggen.', cfg: {} },
     { type: 'httpraw', name: 'HTTP-verzoek omzetten', desc: 'Een ruw verzoek uit Burp naar curl, Python of fetch, met geheimen weggelakt voor je rapport.', cfg: {} },
     { type: 'cheatsheet', name: 'Commandospiekbrief', desc: 'Doorzoekbare commando\'s per fase, met jouw doel-IP er al in ingevuld.', cfg: {} },
     { type: 'password', name: 'Wachtwoord-analyse', desc: 'Live de sterkte en kraaktijd van een wachtwoord zien.', cfg: {} },

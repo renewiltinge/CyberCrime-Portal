@@ -19,7 +19,7 @@ const LABS = ['terminal', 'cyberchef', 'hashcrack', 'password', 'phishing', 'log
   'flow', 'ordering', 'regexgolf', 'osintpuzzle', 'connections', 'chaintrace',
   'netflow', 'structuring', 'emailheader', 'dnslog', 'recon', 'detectrule',
   'fingerprint', 'scenario', 'vigenere', 'xorcrib', 'rsa', 'vm', 'benford', 'bayes', 'incident', 'range',
-  'portref', 'nmapbuilder', 'headers', 'scope', 'entropy', 'wordlist', 'dork', 'cheatsheet', 'nmapparse', 'attackpath', 'pwaudit', 'httpraw'];
+  'portref', 'nmapbuilder', 'headers', 'scope', 'entropy', 'wordlist', 'dork', 'cheatsheet', 'nmapparse', 'attackpath', 'pwaudit', 'httpraw', 'ctrecon', 'mailauth', 'secretscan', 'cspaudit', 'cookieaudit', 'respdiff', 'vulnprio'];
 
 // De incidentconsole (assets/js/game.js) laden zonder browser, om elke game room na te spelen.
 const GAME = (() => { const sb = { window: { CS: {} }, console }; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/js/game.js'), 'utf8'), sb); return sb.window.CS.game; })();
