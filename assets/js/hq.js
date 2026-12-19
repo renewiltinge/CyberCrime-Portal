@@ -4,7 +4,7 @@
    Rang, skill-radar, certificeringsroute, activiteit, een pentest-werkplek
    met rapportexport, een oefenlog voor externe machines en het gereedschap.
    Alles staat in STATE.hq (localStorage) en gaat mee in de back-up.
-   Routes: #/hq, #/hq/werkplek[/id], #/hq/oefenlog, #/hq/tool/<type>.
+   Routes: #/hq, #/hq/werkplek[/id], #/hq/oefenlog, #/hq/tool/<type>, #/hq/status/<id>[/klant].
    ====================================================================== */
 (function () {
   'use strict';
@@ -439,7 +439,7 @@
     const cp = el('button', { class: 'btn' }, [CS.icon('copy', 16), el('span', { text: 'Kopieer' })]); cp.addEventListener('click', () => CS.copyText(md(), cp.lastChild));
     const show = el('button', { class: 'btn', text: 'Voorbeeld tonen', onclick: () => { pre.textContent = md(); pre.style.display = 'block'; } });
     pre.style.display = 'none';
-    const pro = el('div', { class: 'hq-links' }, [el('a', { class: 'btn primary', href: '#/hq/rapport/' + e.id }, [CS.icon('seal', 16), el('span', { text: 'Rapport in huisstijl (pdf)' })]), el('a', { class: 'btn', href: '#/hq/roe/' + e.id }, [CS.icon('note', 16), el('span', { text: 'Opdrachtbevestiging' })])]);
+    const pro = el('div', { class: 'hq-links' }, [el('a', { class: 'btn primary', href: '#/hq/rapport/' + e.id }, [CS.icon('seal', 16), el('span', { text: 'Rapport in huisstijl (pdf)' })]), CS.hqStatus ? el('a', { class: 'btn', href: '#/hq/status/' + e.id }, [CS.icon('lock', 16), el('span', { text: 'Beveiligingsstatus per laag' })]) : null, el('a', { class: 'btn', href: '#/hq/roe/' + e.id }, [CS.icon('note', 16), el('span', { text: 'Opdrachtbevestiging' })])]);
     dl.classList.remove('primary');
     wrap.append(section('Rapport', 'Een rapport op naam van ' + ((hq().profile && hq().profile.company) || 'NineMinds') + ' met voorblad, risico-overzicht en netwerkkaart, of de ruwe versie in Markdown.', el('div', {}, [pro, el('div', { class: 'hq-links' }, [dl, cp, show]), pre])));
     wrap.append(el('div', { class: 'hq-links', style: 'margin-top:40px' }, [el('a', { class: 'btn', href: '#/hq/werkplek' }, [CS.icon('arrowLeft', 16), el('span', { text: 'Alle opdrachten' })]),
@@ -499,10 +499,11 @@
   }
 
   CS.renderHQ = function (h) {
-    const m = h.match(/^#\/hq\/(werkplek|oefenlog|tool|bedrijf|rapport|roe|mentor)(?:\/(.+))?$/);
+    const m = h.match(/^#\/hq\/(werkplek|oefenlog|tool|bedrijf|rapport|roe|mentor|status)(?:\/(.+))?$/);
     const P = CS.hqPro;
     if (!m) renderDash();
     else if (m[1] === 'mentor' && CS.hqMentor) CS.hqMentor.render(h);
+    else if (m[1] === 'status' && CS.hqStatus) CS.hqStatus.render(m[2] ? decodeURIComponent(m[2]) : '');
     else if (m[1] === 'bedrijf' && P) P.renderProfile();
     else if (m[1] === 'rapport' && P) P.renderReport(decodeURIComponent(m[2] || ''));
     else if (m[1] === 'roe' && P) P.renderRoE(decodeURIComponent(m[2] || ''));
