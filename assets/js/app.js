@@ -21,6 +21,7 @@
     { id: 'forensie',      title: 'Digitale forensie & opsporing', desc: 'De weg naar digitaal rechercheur: sporen veiligstellen, schijven, geheugen, netwerk en Windows-artefacten onderzoeken, OSINT en een echt forensisch onderzoek.' },
     { id: 'intelligence',  title: 'Cyber-intelligence & opsporing', desc: 'Van fenomeen naar interventie: het cybercrime-ecosysteem, crime scripting, de intelligencecyclus, threat-intel-modellen, infrastructuur-OSINT & pivoting, en gestructureerde analyse tot een BLUF-product.' },
     { id: 'tactisch-analist', title: 'Tactisch analist cybercrime', desc: 'Een apart pad voor de functie tactisch analist bij een politieteam cybercrime: wat de rol inhoudt en waar je werkt, digitale entiteiten duiden, criminele samenwerkingsverbanden in kaart brengen, grote datasets en kwalitatief materiaal doorgronden, dwarsverbanden tussen zaken, interventiekansen en integraal advies, coachen en het intelligence-netwerk, het assessment voorbereiden en een complete casus.' },
+    { id: 'ethical-hacker', title: 'Ethical hacker: je carrière', desc: 'Het pad naar je eerste baan als pentester of bug bounty hunter: rollen, certificeringen en de wet, je eigen hacklab en werkmethode, diensten enumereren, webapplicaties en API\'s testen, rechten verhogen op Linux en Windows, Active Directory door de ogen van een aanvaller, OSINT, cloud, fysiek, wifi en social engineering, realistische oefenranges, bug bounty en responsible disclosure, en een complete proefpentest. Hoort bij Hacker HQ, je dashboard met gereedschap en voortgang.' },
     { id: 'datastromen',   title: 'Datastromen volgen',        desc: 'Word expert in geld- en datastromen: volg witwasconstructies en structurering, betrap beaconing en exfiltratie in netwerkverkeer, en traceer de herkomst van een e-mail. De rode draad van cybercrime: het geld en de data.' },
     { id: 'puzzels',       title: 'Puzzels & uitdagingen',  desc: 'Leren door te doen: volg geld- en datastromen, ontmasker operators met OSINT, groepeer en reconstrueer, en los een grote cybercrime-CTF op. Alle oefening, veel plezier.' },
     { id: 'meesterproeven', title: 'Meesterproeven (gevorderd)', desc: 'Voor wie de puzzels te makkelijk vond: zwaardere opgaven met meer achtergrond. Cryptanalyse zonder sleutel, forensie met tegenstrijdige sporen, fraude ontdekken met de wet van Benford, redeneren met kansen (Bayes en kalibratie) en digitaal bewijs eerlijk wegen in de rechtszaal.' },
@@ -114,6 +115,8 @@
   function addXP(amount, reason) {
     const before = levelFor(STATE.xp).lvl;
     STATE.xp += amount;
+    // Activiteit per dag, voor de activiteitenkaart in Hacker HQ.
+    STATE.act = STATE.act || {}; const dk = dayKey(); STATE.act[dk] = (STATE.act[dk] || 0) + 1;
     const after = levelFor(STATE.xp).lvl;
     saveState();
     renderXP();
@@ -233,6 +236,7 @@
     { hash: '#/', label: 'Leerpaden', icon: 'paths', match: (h) => h === '#/' || h === '' || /^#\/(pad|room|route|routes|proefexamen)/.test(h) },
     { hash: '#/oefenen', label: 'Oefenen', icon: 'practice', match: (h) => /^#\/(oefenen|arena|flashcards|examen|daily|herhalen|puzzel|kaart|scorebord)/.test(h) },
     { hash: '#/tools', label: 'Gereedschap', icon: 'tools', match: (h) => h === '#/tools' },
+    { hash: '#/hq', label: 'Hacker HQ', icon: 'hq', match: (h) => /^#\/hq/.test(h) },
   ];
   function renderTopbar() {
     const bar = $('#topbar');
@@ -434,6 +438,16 @@
         el('span', { class: 'go' }, CS.icon('chevron', 18)),
       ])));
     });
+    // Het tweede portaal: Hacker HQ (assets/js/hq.js).
+    if (CS.hq) {
+      const c = CS.hq.career();
+      home.append(homeSection('Tweede portaal: Hacker HQ', 'Voor wie ethical hacker wil worden.', el('a', { class: 'hq-banner', href: '#/hq' }, [
+        el('span', { class: 'glyph' }, CS.icon('hq', 26)),
+        el('div', {}, [el('h3', { text: 'Je commandocentrum als ethical hacker' }), el('p', { text: 'Carrièrerang, skill-radar, certificeringsroute van eJPT tot OSCP, een pentest-werkplek met rapportexport, een oefenlog en 29 tools.' })]),
+        el('div', { class: 'prog' }, [el('span', { class: 'stamp', text: c.rank[1] }), meterLine(c.p, c.p >= 1), el('span', { class: 'num', text: Math.round(c.p * 100) + '%' })]),
+        el('span', { class: 'go' }, CS.icon('arrowRight', 20)),
+      ]), 'hq'));
+    }
     home.append(homeSection('Leerpaden', 'Volg ze van boven naar beneden; elke room bouwt voort op de vorige.', list));
     home.append(homeSection('Leerroutes naar een doel', 'Dezelfde rooms, in de volgorde van één rol, met een proefexamen als eindtoets.',
       el('div', { class: 'practice-grid' }, ROUTES.map((rt) => el('button', { class: 'tile', onclick: () => go('#/route/' + rt.id) }, [CS.icon('target', 20), el('div', {}, [el('h3', { text: rt.title }), el('p', { text: rt.desc })])]))), 'routes'));
@@ -912,7 +926,9 @@
         saveState(); paintXP(); paintHints();
       });
       paintHints();
-      node.append(el('div', { class: 'hintrow' }, btn));
+      const mentorLink = CS.hqMentor && CS.hqMentor.ready() && !isAnswered(room.id, ti, qi)
+        ? el('a', { class: 'lnk hq-askmentor', href: '#/hq/mentor/hint/' + encodeURIComponent(room.id) + '/' + ti + '-' + qi + '-' + (STATE.hintsUsed[key] || 0) }, [CS.icon('mentor', 14), el('span', { text: ' Vraag de mentor' })]) : null;
+      node.append(el('div', { class: 'hintrow' }, [btn, mentorLink]));
       node.append(list);
     }
     node.append(feedback);
@@ -1341,6 +1357,27 @@
     { type: 'fingerprint', name: 'Infrastructuur-fingerprinting', desc: 'Cluster hosts op gedeelde kenmerken en pas de zeldzaamheidstoets toe.', cfg: { title: 'demo-cluster', scenario: 'Vier phishingdomeinen delen een zeldzaam favicon; de JARM deelt iedereen (ruis).', attrs: [{ key: 'favicon', label: 'Favicon' }, { key: 'analytics', label: 'Analytics-ID' }, { key: 'jarm', label: 'JARM' }], hosts: [{ host: 'inlog-a.nm.lab', favicon: 'f7a1c9', analytics: 'G-6M61Q37X', jarm: '2ad2ad00' }, { host: 'inlog-b.nm.lab', favicon: 'f7a1c9', analytics: 'G-6M61Q37X', jarm: '2ad2ad00' }, { host: 'inlog-c.nm.lab', favicon: 'f7a1c9', analytics: 'G-6M61Q37X', jarm: '2ad2ad00' }, { host: 'webshop.nm.lab', favicon: '11bb20', analytics: 'G-2D011K1P', jarm: '2ad2ad00' }], ask: [{ q: 'Hoeveel hosts delen favicon f7a1c9?', answer: ['3'], hint: 'Klik de favicon-waarde aan.' }] } },
     { type: 'scenario', name: 'Beslissimulatie', desc: 'Neem beslissingen onder druk (incident response) en zie de gevolgen.', cfg: { title: 'demo-IR', scenario: 'Een mini-incident: kies verstandig.', pass: 2, steps: [{ situation: 'Je ziet versleutelde bestanden en een losgeldbrief. Eerste actie?', choices: [{ label: 'Besmette systemen isoleren (aan laten staan)', good: true, feedback: 'Isoleren stopt verspreiding; aan laten staan behoudt bewijs.' }, { label: 'Alles uitzetten', good: false, feedback: 'Je verliest vluchtig forensisch bewijs.' }, { label: 'Direct betalen', good: false, feedback: 'Veel te vroeg en zonder garantie.' }] }, { situation: 'De directie vraagt of jullie moeten betalen.', choices: [{ label: 'Adviseer eerst herstel uit back-up te onderzoeken', good: true, feedback: 'Betalen is een laatste redmiddel.' }, { label: 'Zeg: gewoon betalen', good: false, feedback: 'Geen garantie, financiert misdaad.' }] }] } },
     { type: 'phishing', name: 'Phishing-inbox', desc: 'Oefen vrij: klik de rode vlaggen aan en beoordeel of een mail phishing is.', cfg: { emails: [{ phishing: true, fromName: 'NederBank Beveiliging', from: 'security@nederbank-verificatie.info', to: 'jij@voorbeeld.nl', subject: 'URGENT: uw rekening wordt binnen 24 uur geblokkeerd', date: 'ma 6 okt 2026 07:12', flags: { from: 'Het domein is nederbank-verificatie.info, niet nederbank.nl.', subject: 'Haast en dreiging zijn klassieke drukmiddelen.' }, body: [[{ text: 'Geachte klant,', flag: 'Onpersoonlijke aanhef — je bank kent je naam.' }], [{ text: 'Verifieer nu uw rekening', link: 'http://nederbank.nl.verify-login.ru/inloggen', flag: 'Het echte domein is verify-login.ru, geen nederbank.nl.' }]] }, { phishing: false, fromName: 'PakketPost', from: 'noreply@pakketpost.nl', to: 'jij@voorbeeld.nl', subject: 'Je pakket PP-48213 is onderweg', date: 'ma 6 okt 2026 09:30', body: [[{ text: 'Je bestelling PP-48213 wordt vandaag bezorgd. Je hoeft niets te doen; volg het zelf via de app of pakketpost.nl.' }]] }] } },
+    { type: 'nmapbuilder', name: 'Nmap-commandobouwer', desc: 'Stel een scan samen, zie elke vlag uitgelegd en hoeveel lawaai hij maakt.', cfg: { target: '10.10.20.0/24' } },
+    { type: 'portref', name: 'Poort- en dienstenreferentie', desc: 'Per poort: wat draait er, wat enumereer je en wat gaat er vaak mis.', cfg: {} },
+    { type: 'scope', name: 'Scope-checker', desc: 'Valt dit IP-adres of deze host binnen je opdracht? CIDR, reeksen, wildcards en uitsluitingen.', cfg: { scope: ['10.10.20.0/24', '!10.10.20.1', 'app.voorbeeld.nm.lab', '*.api.voorbeeld.nm.lab'], test: ['10.10.20.7', '10.10.20.1', '10.10.21.4', 'v2.api.voorbeeld.nm.lab', 'mail.voorbeeld.nm.lab'] } },
+    { type: 'headers', name: 'Security-header-check', desc: 'Plak de headers van een HTTP-antwoord en zie wat er ontbreekt, met een cijfer.', cfg: {} },
+    { type: 'entropy', name: 'Entropie- en kraaktijdrekenaar', desc: 'Shannon-entropie, zoekruimte en kraaktijd per hash-algoritme op een moderne GPU.', cfg: { value: 'Zomer2024!' } },
+    { type: 'wordlist', name: 'Woordenlijst-generator', desc: 'Kandidaten maken uit trefwoorden met regels, voor een bevoegde wachtwoordaudit.', cfg: { words: ['bakkerij', 'jansen', 'utrecht'] } },
+    { type: 'dork', name: 'Dork-bouwer', desc: 'Zoekmachinequery\'s voor passieve OSINT op je eigen of een in-scope domein.', cfg: { domain: 'voorbeeld.nl' } },
+    { type: 'nmapparse', name: 'Nmap-uitvoer lezen', desc: 'Plak normale, grepbare of XML-uitvoer: overzicht per host, volgende stappen per dienst, en importeren in je werkplek.', cfg: {} },
+    { type: 'attackpath', name: 'Aanvalspaden in AD', desc: 'Relaties als graaf: het kortste pad naar Domain Admins, de knelpunten, en welke relatie je verbreekt.', cfg: {} },
+    { type: 'pwaudit', name: 'Wachtwoordaudit-analyse', desc: 'Statistiek over gekraakte wachtwoorden uit een audit: lengte, basiswoorden, maskers en beleidsadvies.', cfg: {} },
+    { type: 'ctrecon', name: 'Subdomeinen uit certificaatlogs', desc: 'Een crt.sh-export of hostlijst ordenen: unieke hosts, wildcards, interessante namen en wat verlopen is.', cfg: {} },
+    { type: 'mailauth', name: 'SPF-, DMARC- en DKIM-check', desc: 'TXT-records lezen: hoe makkelijk kan iemand mail uit naam van dit domein vervalsen, en wat moet er beter?', cfg: {} },
+    { type: 'secretscan', name: 'Geheimen-scanner', desc: 'Sleutels, tokens en wachtwoorden vinden in code, logs en bundels, gemaskeerd en met herstel per vondst.', cfg: {} },
+    { type: 'cspaudit', name: 'CSP-evaluator', desc: 'Een Content-Security-Policy beoordelen per directive, met een strengere policy als voorstel.', cfg: {} },
+    { type: 'cookieaudit', name: 'Cookie-audit', desc: 'Set-Cookie-regels nalopen op Secure, HttpOnly, SameSite, domein, prefixen en wat er in de waarde lekt.', cfg: {} },
+    { type: 'respdiff', name: 'Antwoorden vergelijken', desc: 'Twee HTTP-antwoorden naast elkaar: verraden status, lengte, tekst of timing of een gebruiker bestaat?', cfg: {} },
+    { type: 'vulnprio', name: 'Kwetsbaarheden prioriteren', desc: 'CVSS, EPSS, KEV en blootstelling samen tot een volgorde die je kunt uitleggen.', cfg: {} },
+    { type: 'attckmap', name: 'ATT&CK-heatmap', desc: 'Technieken uit je bevindingen per tactiek in een matrix, met gaten in de keten en een Navigator-laag als export.', cfg: {} },
+    { type: 'findingwriter', name: 'Bevinding schrijven', desc: 'Een bevinding opstellen met CVSS-berekening en een live kwaliteitscontrole, en toevoegen aan je opdracht.', cfg: {} },
+    { type: 'httpraw', name: 'HTTP-verzoek omzetten', desc: 'Een ruw verzoek uit Burp naar curl, Python of fetch, met geheimen weggelakt voor je rapport.', cfg: {} },
+    { type: 'cheatsheet', name: 'Commandospiekbrief', desc: 'Doorzoekbare commando\'s per fase, met jouw doel-IP er al in ingevuld.', cfg: {} },
     { type: 'password', name: 'Wachtwoord-analyse', desc: 'Live de sterkte en kraaktijd van een wachtwoord zien.', cfg: {} },
     { type: 'subnet', name: 'Subnet-calculator', desc: 'Subnetten uitrekenen en oefenvragen genereren.', cfg: {} },
     { type: 'hexviewer', name: 'Hex-viewer', desc: 'Rauwe bytes lezen: magic bytes en verstopte strings.', cfg: { filename: 'voorbeeld.bin', hex: '89 50 4E 47 0D 0A 1A 0A 4A 56 54 7B 68 65 78 5F 6B 69 6A 6B 65 72 7D' } },
@@ -1949,6 +1986,8 @@
       rooms: ['ta-de-functie', 'cybercrime-ecosysteem', 'crime-scripting', 'intelligencecyclus', 'ti-modellen', 'ta-entiteiten-duiden', 'osint-pivoting', 'osint-infrastructuur', 'ta-samenwerkingsverbanden', 'ta-data-doorgronden', 'ta-kwalitatief-dwarsverbanden', 'botnet-ddos-economie', 'ransomware-respons', 'ta-interventies', 'intelligenceproducten', 'ta-coach-netwerk', 'redeneren-met-kansen', 'opsporing-bevoegdheden', 'ta-assessment-voorbereiding', 'ta-casus-bulletproof'] },
     { id: 'financieel-rechercheur', title: 'Financieel rechercheur', desc: 'Het geld volgen: fraudevormen, witwassen, crypto en de cijfers die niet kloppen.',
       rooms: ['fraudevormen', 'money-mule-ronseling', 'carding-economie', 'witwassen-structurering', 'follow-the-money', 'crypto-witwassen', 'cryptomixer-onderzoek', 'financiele-recherche', 'fraude-in-de-cijfers', 'privacy-wetgeving-praktijk'] },
+    { id: 'ethical-hacker', title: 'Ethical hacker (eJPT → OSCP)', desc: 'Van de basis via verkenning, web, Linux en Windows naar Active Directory, oefenranges en een proefpentest met rapport. De volgorde die Hacker HQ ook als carrièreroute gebruikt. Alleen in een lab of met schriftelijke opdracht.',
+      rooms: ['eh-de-carriere', 'intro-cybersecurity', 'netwerken-basis', 'subnetting', 'hoe-het-web-werkt', 'linux-basis', 'windows-basis', 'eh-hacklab-methodiek', 'verkenning-scannen', 'eh-osint-recon', 'eh-dienst-enumeratie', 'range-extern-aanvalsoppervlak', 'owasp-top-10', 'webhacking-sqli', 'eh-webapp-pentest', 'eh-api-security', 'range-webshop-bugbounty', 'eh-threat-modeling', 'eh-llm-security', 'wachtwoorden-kraken', 'crack-the-hash', 'range-eerste-inbraak', 'eh-linux-privesc', 'range-rechten-verhogen', 'range-pivoteren', 'eh-cloud-pentest', 'range-cloud-lek', 'range-dev-supply-chain', 'eh-windows-ad-aanval', 'range-active-directory', 'range-assumed-breach-ad', 'eh-fysiek-wifi-social', 'kwetsbaarheden-cvss', 'pentest-methodiek-rapportage', 'eh-bug-bounty-cvd', 'range-rood-vs-blauw', 'eh-capstone-glazen-huis', 'eh-solliciteren-pentester'] },
     { id: 'security-tester', title: 'Security-tester (basis)', desc: 'Begrijpen hoe een aanval werkt, zodat je kwetsbaarheden kunt vinden, wegen en melden. Altijd in een lab of met schriftelijke toestemming.',
       rooms: ['intro-cybersecurity', 'netwerken-basis', 'hoe-het-web-werkt', 'linux-basis', 'cryptografie', 'kwetsbaarheden-cvss', 'owasp-top-10', 'verkenning-scannen', 'webhacking-sqli', 'wachtwoorden-kraken', 'reverse-engineering', 'veilig-ontwikkelen-codereview', 'tls-pki', 'linux-container-hardening', 'game-vergeten-server', 'range-eerste-inbraak', 'range-rechten-verhogen', 'range-pivoteren', 'range-active-directory', 'range-rood-vs-blauw', 'pentest-methodiek-rapportage'] },
   ];
@@ -2144,6 +2183,9 @@
   function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
   CS.go = go;
   CS.routes = ROUTES;
+  // Hacker HQ (assets/js/hacker.js) bouwt op dezelfde voortgang en bouwstenen.
+  CS.api = { rooms: () => ROOMS, paths: PATHS, routes: ROUTES, pathRooms, roomDone, roomProgress, roomQuestionCount, roomAnsweredCount,
+    store: () => STATE, save: saveState, srsDue, go, crumbs, pageHead, homeSection, renderFooter, meterLine, stat, fmtMinutes, toolbox: () => TOOLBOX };
   function route() {
     const h = location.hash || '#/';
     closeSearch();
@@ -2156,6 +2198,7 @@
     else if (h === '#/arena') renderArena();
     else if (h === '#/flashcards') renderFlashcards();
     else if (h === '#/tools') renderTools();
+    else if (/^#\/hq/.test(h) && CS.renderHQ) CS.renderHQ(h);
     else if (h === '#/examen') renderExam();
     else if (h === '#/daily') renderDaily();
     else if (h === '#/herhalen') renderReview();

@@ -140,6 +140,32 @@ Van fenomeen naar interventie: denken en werken als intelligence-analist.
 13. **IoT-botnet & de DDoS-economie** — hoe botnets ontstaan, DDoS-typen, booter/stresser-diensten en de geldstroom, plus mitigatie.
 14. **Infostealers & gestolen-datamarkten** — infostealers, stealer logs, combolists en credential stuffing, de geldstroom en je verdediging.
 
+### 🎩 Ethical hacker: je carrière (tweede portaal: Hacker HQ)
+Het pad naar je eerste baan als pentester of bug bounty hunter, met een eigen dashboard op `#/hq` (Hacker HQ in de topbalk). Zie [ADR-0005](docs/adr/0005-hacker-hq.md).
+1. **De ethical hacker: rollen, route en de wet** — rollen, certificeringsladder (eJPT → PNPT → OSCP), portfolio, art. 138ab Sr en CVD.
+2. **Je eigen hacklab en een werkmethode** — virtualisatie, legale oefenplekken, notities en de cyclus van verkennen tot rapport.
+3. **Diensten enumereren** — van open poort naar ingang: FTP, SSH, SMB, HTTP, DNS, SNMP, SMTP, LDAP en databases.
+4. **Webapplicaties testen** — proxy, toegangscontrole en IDOR, path traversal, XSS, CSRF, SSRF en uploads.
+5. **API's en moderne apps testen** — REST, GraphQL en de OWASP API Security Top 10.
+6. **Linux: rechten verhogen met een checklist** — sudo, SUID, capabilities, cron, PATH en de fix voor de beheerder.
+7. **Windows en Active Directory door de ogen van een aanvaller** — services, tokens, Kerberoasting en detectie.
+8. **Bug bounty en responsible disclosure** — scope lezen, een goed rapport en CVD in Nederland.
+9. **OSINT en passieve verkenning** — scope, certificaattransparantie, DNS, RDAP en ASN, Wayback, metadata, gelekte gegevens en een verkenningsrapport.
+10. **Cloud-pentest** — gedeelde verantwoordelijkheid, publieke opslag, gelekte sleutels, IAM-paden, IMDSv2 en wat de verdediger in CloudTrail en Entra ziet.
+11. **Fysiek, wifi en social engineering** — het juridisch kader, de autorisatiebrief, rogue access points herkennen, een campagne onder contract en resultaten zonder schuld.
+12. **Threat modeling** — dataflowdiagrammen, vertrouwensgrenzen, STRIDE per element, aanvalsbomen, PASTA en LINDDUN, en van dreiging naar testcase.
+13. **Beveiliging van AI-toepassingen (LLM's)** — de OWASP Top 10 voor LLM-toepassingen, indirecte prompt injection als ontwerpprobleem, te veel rechten voor agents, RAG, testen binnen scope, MITRE ATLAS en NIST AI RMF.
+14. **Solliciteren als pentester** — een portfolio dat werkt, je cv, de markt en screening in Nederland en België, het gesprek, salaris en je eerste 90 dagen.
+15. **Proefpentest: Operatie Glazen Huis** — alle fasen in één opdracht, van scope tot rapport.
+
+**Hacker HQ** bundelt: een dojo-rang en skill-radar, een certificeringsroute in vijf mijlpalen met doel en streefdatum, een **pentest-werkplek** (scope met live controle, hosts, bevindingen met CVSS, checklist per fase, rapport in Markdown), een **oefenlog** voor machines op Hack The Box, TryHackMe en andere platforms, een activiteitenkaart, en zestien tools, waaronder acht nieuwe: Nmap-commandobouwer, poort- en dienstenreferentie, scope-checker, security-header-check, entropie- en kraaktijdrekenaar, woordenlijst-generator, dork-bouwer en commandospiekbrief. Alles blijft in je browser en gaat mee in je back-up.
+
+HQ is ook de werkplek van **NineMinds** ([ADR-0006](docs/adr/0006-hq-als-werkplek-van-nineminds.md)): een ops-console met een briefing van vandaag, een bedrijfsprofiel (`#/hq/bedrijf`), per opdracht een live netwerkkaart en risicoraster, een **rapport penetratietest** en een **opdrachtbevestiging met vrijwaring** in huisstijl (afdrukbaar als pdf), en vier extra tools: Nmap-uitvoer lezen (met import in de werkplek), aanvalspaden in AD (kortste pad en knelpunten), wachtwoordaudit-analyse en HTTP-verzoek omzetten (met geheimen weggelakt).
+
+Negen geavanceerde tools voor verkenning, web en rapportage: **subdomeinen uit certificaatlogs** (crt.sh-export ordenen), **SPF-, DMARC- en DKIM-check** (hoe makkelijk is spoofen), **geheimen-scanner** (sleutels en tokens in code en logs, gemaskeerd), **CSP-evaluator**, **cookie-audit**, **antwoorden vergelijken** (verraadt een loginpagina of een gebruiker bestaat?) **kwetsbaarheden prioriteren** (CVSS, EPSS, KEV en blootstelling, met een spreidingsplot), een **ATT&CK-heatmap** (technieken per tactiek, gaten in de keten, export als Navigator-laag) en **bevinding schrijven** (CVSS 3.1, live kwaliteitscontrole, direct in je opdracht). Ze analyseren en verklaren; ze maken geen aanvalsstrings.
+
+**AI-mentor** (`#/hq/mentor`, [ADR-0007](docs/adr/0007-ai-mentor.md)): Claude als reviewer, docent en coach. Laat een bevinding beoordelen, de managementsamenvatting schrijven (over te nemen in het rapport), een hint geven bij een vraag in een room zonder het antwoord te verklappen, een writeup maken van je oefenlog, of spar over je loopbaan. De mentor loopt via je eigen Cloudflare Worker in [`mentor/`](mentor/README.md), zodat de API-sleutel nooit in de browser staat; installeren kost ongeveer tien minuten, gebruik meestal een paar cent per vraag.
+
 ### 🔎 Tactisch analist cybercrime
 Een apart pad voor de functie tactisch analist bij een politieteam cybercrime, gebouwd op de vacature van het Team Cybercrime in Den Haag. De analyse van de vacature staat in [`docs/analyse-vacature-tactisch-analist.md`](docs/analyse-vacature-tactisch-analist.md); de leerroute met dezelfde naam combineert dit pad met de intelligence-rooms en sluit af met een proefexamen.
 1. **De functie: tactisch analist cybercrime** — de vier rollen, DRIO en DRR, het landelijke netwerk, de eisen per room en de voorwaarden.
@@ -190,6 +216,11 @@ Een gesimuleerd doelwit in je browser: verken, vind een ingang, log in, verhoog 
 3. **Pivoteren** (★★★) — van de DMZ via een host met twee netwerkkaarten naar het interne net en de kroonjuwelen.
 4. **Active Directory-lite** (★★★★) — hoe één gestolen serviceaccount met te veel rechten het hele domein opent.
 5. **Rood tegen Blauw: Operatie Gelijkspel** (★★★★★) — eerst inbreken, daarna je eigen sporen terugvinden in de logs die je zojuist maakte.
+6. **Extern aanvalsoppervlak** — via certificaatlogs en DNS naar een vergeten stagingserver, een achtergebleven startwachtwoord en een schrijfbare cronjob.
+7. **Het cloudlek** — een gelekte back-up met sleutels, een pivot naar de CI-server en een deploy-sleutel naar productie.
+8. **Bug bounty: de webshop** — een IDOR in facturen en een beheer-API zonder autorisatie aantonen met je eigen testrecords, en netjes melden.
+9. **Supply chain** — een "verwijderd" geheim in de git-geschiedenis opent de pakketserver en de ondertekensleutel.
+10. **Assumed breach in Active Directory** — van gewone medewerker via loginscripts en een serviceaccount naar domeinbeheer, met tiering, LAPS en gMSA in de nabespreking.
 
 ### 🛡️ Game rooms: verdedigen onder druk
 Je staat in een incidentconsole terwijl de aanval doorgaat. De klok loopt mee met wat je doet, een verkeerde ingreep legt het bedrijf stil, en te laat ingrijpen kost schade. Elke leerling krijgt een eigen variant; na afloop volgt een nabespreking met ATT&CK-technieken en een walkthrough.
@@ -219,6 +250,14 @@ Geen uitleg en geen stappenplan: alleen een opdracht en het bewijs. De antwoorde
 16. **★★★ De wolk van de vertrekker**: Een ingenieursbureau ziet veel uploads vanaf één werkplek, kort nadat een projectleider zijn ontslag indiende.
 17. **★★★ Het nachtelijke setpoint**: In een drinkwaterzuivering gaat midden in de nacht het chlooralarm af.
 18. **★★★★ Stemmen uit het veen**: Voor een referendum over een windpark duiken tientallen boze inwoners op die nooit eerder iets zeiden.
+19. **★★ De factuur van een ander**: Een klant kon de factuur van een ander zien. Wie heeft er nog meer opgehaald, sinds wanneer, en moet het gemeld worden?
+20. **★★★ De lekkende buildlog**: Een openbare buildlog laat een registrytoken zien. Is het gebruikt, en naar welke image ga je terug?
+21. **★★ Het vergeten subdomein**: Reconstrueer het aanvalsoppervlak uit certificaatlogs en DNS, en prioriteer wat je vindt.
+22. **★★★ De vergiftigde resetlink**: Drie accounts overgenomen na een wachtwoordreset. Vind de oorzaak en het token dat nog open staat.
+23. **★★ Ja, ja, goedkeuren**: Een nacht vol MFA-pushmeldingen tot iemand op goedkeuren drukt. Wie, wanneer, en wat deed de aanvaller daarna?
+24. **★★★ Eén klik op Accepteren**: Een medewerker gaf een OAuth-app toegang tot de mailbox. Waarom hielp de wachtwoordreset niet?
+25. **★★★ Het cv dat geen cv was**: Sporen van een webshell na misbruik van een uploadformulier, zonder de webshell zelf te zien.
+26. **★★★ De rode pen**: Review het pentestrapport van een junior collega en vind zes fouten.
 
 ### 🏁 Eindopdracht
 1. **Mini-CTF: Operatie KoffieKlap** — breng alles samen in een afsluitende Capture The Flag met zes vlaggen.
@@ -343,6 +382,9 @@ Werkwijze:
 | `node tools/labtest-game.js [--shots map]` | Speelt elke game room in de browser met zijn oplossingsroute, en test misgrepen, verliezen en de telefoonweergave. |
 | `node tools/labtest-leerlus.js` | Test de leerlus in een proefroom: gelaagde hints en hun XP-prijs, foutfeedback, herhaling en oude voortgang. |
 | `node tools/audit.js [--md]` | Classificeert elke vraag (herinneren, toepassen, analyseren) en zet de rooms op volgorde van zwakste eerst. |
+| `node tools/labtest-hq.js` | Test Hacker HQ: dashboard, alle HQ-tools, de werkplek (scope, bevinding, rapport), nmap-import, aanvalspad, weglakken, rapport en opdrachtbevestiging, en het oefenlog, ook op 390 px. |
+| `node tools/labtest-mentor.js` | Test de AI-mentor met een nagebootste worker: instellen, toestemming, streaming en opmaak, samenvatting in het rapport, hint vanuit een room, writeup, coach, fouten, weigering en XSS, ook op 390 px. |
+| `cd mentor && npm test` | Test de mentor-worker zelf (toegang, CORS, invoer, streaming, fouten) met een nagebootste Claude API. |
 | `node tools/labtest-meester.js` | Test de labs van Meesterproeven (Vigenère, many-time pad, Benford, Bayes, RSA, VM), de sleutelcasussen en de antwoorden van die rooms. |
 
 *(De testscripts gebruiken Node + Playwright; de validator en build werken met alleen Node.)*
@@ -380,6 +422,9 @@ assets/
   js/app.js             # engine: routering, leerpaden, voortgang, XP, badges, zoeken
   js/labs.js            # alle interactieve labs + crypto-helpers
   js/game.js            # de incidentconsole voor de game rooms (zie docs/adr/0003)
+  js/hacker-labs.js     # gereedschap voor de ethical hacker (zie docs/adr/0005)
+  js/hq.js, hq-pro.js   # Hacker HQ: dashboard, werkplek, rapport (zie docs/adr/0005 en 0006)
+  js/hq-mentor.js       # de AI-mentor in HQ (zie docs/adr/0007)
 content/
   rooms/*.js            # de lesinhoud (één bestand per room)
 docs/CONTENT-SPEC.md    # handleiding om content te schrijven
@@ -388,6 +433,7 @@ docs/deploy-advies-prompt.md  # prompt om per project de beste gratis hosting te
 _headers                # HTTP-headers voor Cloudflare Pages
 nineminds/              # de NineMinds-huislaag: tokens, letters, teken (niet met de hand bewerken)
 tools/                  # validate / build / smoke / labtest
+mentor/                 # Cloudflare Worker voor de AI-mentor, met eigen deploy en tests
 ```
 
 ---

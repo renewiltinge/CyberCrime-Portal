@@ -49,12 +49,21 @@ Hoofdsecties sluiten af met een harde lijn van 2px in inkt, zoals de werkkaart v
 | Incidentconsole | `game.js` | Een HUD met klok, schade en doelen in drie vakken, daaronder het donkere scherm. Een melding is vet, een gevolg vermiljoen met het woord "Gevolg", een gehaald doel en de gewonnen nabespreking violet |
 | Lab | `labs.js` | Een raam met een kopregel `LAB`; machine-uitvoer is een donker scherm in beide thema's |
 | Room af | `renderRoomDone` | Het bewezen blok met het NineMinds-teken in violet |
+| Hacker HQ | `hq.js` | Kop met een rangblok in een rand; skill-radar in inkt met een vlak in de verzonken ondergrond (een domein op 100% krijgt een violette stip); mijlpalen op een lijn met knooppunten zoals een leerpad; een activiteitenkaart in grijstinten van inkt, geen kleur |
+| HQ-gereedschap | `hacker-labs.js` | Labs met kopregel `LAB`; commando's op het donkere scherm; "goed"/"in scope" violet met vinkje, "mist"/"buiten scope" vermiljoen met kruis, "zwak" inkt |
+| HQ-werkplek | `hq-pro.js` | Ops-console en netwerkkaart op het donkere scherm; ernst als balk en raster: kritiek/hoog vermiljoen, middel inkt, laag en info open, altijd met getal |
+| Documenten | `hq-pro.js` | Rapport en opdrachtbevestiging als vel papier: voorblad met het teken en *Vertrouwelijk* in vermiljoen, genummerde secties onder een inktlijn; afdrukbaar, het voorblad op een eigen pagina |
+| AI-mentor | `hq-mentor.js` | Het antwoord als vel papier met een inktlijn erboven; de status op een machineregel met knipperende cursor; klaar violet, fout of weigering vermiljoen; `[aanvullen: ...]` onderstreept met een stippellijn, niet in kleur |
 | Voet | `renderFooter` | *Een product van* met het woordmerk, en de regel over ethiek |
 
 ## Beweging
 
 Alleen wat iets zegt: het teken bij een goed antwoord, een fout antwoord dat even schudt, een
 melding die binnenschuift, en de triomfregel die zichzelf typt bij een vlag of een boss-vraag. Alles staat stil bij `prefers-reduced-motion`.
+
+Hacker HQ mag meer bewegen, maar alleen als "de machine werkt" (ADR-0006): de console typt één keer per
+sessie, scanverkeer loopt over de lijnen van de netwerkkaart en het aanvalspad, tellers en balken bouwen op, en
+blokken komen binnen bij het scrollen. Ook dat staat stil bij minder beweging en bij afdrukken.
 
 ## Telefoon
 

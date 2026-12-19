@@ -14,3 +14,7 @@ npm-debug.log*
 
 # Lokaal
 *.log
+
+# AI-mentor (mentor/): lokale secrets en wrangler-cache
+.dev.vars
+.wrangler/
