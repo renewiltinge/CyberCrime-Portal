@@ -86,6 +86,7 @@ ${safeJs(read('assets/js/hq-pro.js'))}
 ${safeJs(read('assets/js/hq-recon.js'))}
 ${safeJs(read('assets/js/hq-webaudit.js'))}
 ${safeJs(read('assets/js/hq-report.js'))}
+${safeJs(read('assets/js/hq-status.js'))}
 ${safeJs(read('assets/js/hq-mentor.js'))}
 </script>
 ${roomScripts}

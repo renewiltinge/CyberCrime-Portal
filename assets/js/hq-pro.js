@@ -683,5 +683,5 @@ Cookie: sessie=9f2c1e7ab3d4; taal=nl
     return out.sort((a, b) => b.prio - a.prio);
   }
 
-  CS.hqPro = { fx, netmap, sevBar, riskGrid, briefing, profile, markSvg, renderProfile, renderReport, renderRoE };
+  CS.hqPro = { fx, netmap, sevBar, riskGrid, briefing, profile, markSvg, renderProfile, renderReport, renderRoE, docShell, cover, fmtDate, download };
 })();
