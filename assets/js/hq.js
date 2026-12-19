@@ -20,13 +20,13 @@
   // ---- Model: domeinen, mijlpalen, rangen -----------------------------
   const DOMAINS = [
     { k: 'Verkenning', rooms: ['netwerken-basis', 'verkenning-scannen', 'eh-dienst-enumeratie', 'osint-opsporing', 'osint-pivoting', 'eh-osint-recon', 'range-extern-aanvalsoppervlak', 'uitdaging-staging-subdomein'] },
-    { k: 'Web', rooms: ['hoe-het-web-werkt', 'owasp-top-10', 'webhacking-sqli', 'eh-webapp-pentest', 'eh-api-security', 'veilig-ontwikkelen-codereview', 'range-webshop-bugbounty', 'uitdaging-idor-factuur', 'uitdaging-reset-link'] },
+    { k: 'Web', rooms: ['hoe-het-web-werkt', 'owasp-top-10', 'webhacking-sqli', 'eh-webapp-pentest', 'eh-api-security', 'veilig-ontwikkelen-codereview', 'range-webshop-bugbounty', 'uitdaging-idor-factuur', 'uitdaging-reset-link', 'uitdaging-webshell-sporen', 'eh-llm-security'] },
     { k: 'Linux', rooms: ['linux-basis', 'eh-linux-privesc', 'range-eerste-inbraak', 'range-rechten-verhogen', 'linux-container-hardening', 'range-dev-supply-chain'] },
-    { k: 'Windows en AD', rooms: ['windows-basis', 'eh-windows-ad-aanval', 'range-active-directory', 'active-directory-verdedigen', 'range-assumed-breach-ad'] },
+    { k: 'Windows en AD', rooms: ['windows-basis', 'eh-windows-ad-aanval', 'range-active-directory', 'active-directory-verdedigen', 'range-assumed-breach-ad', 'uitdaging-mfa-moeheid', 'uitdaging-oauth-toestemming'] },
     { k: 'Netwerk', rooms: ['subnetting', 'range-pivoteren', 'netwerkbeveiliging-wifi', 'netwerk-forensie', 'eh-cloud-pentest', 'range-cloud-lek', 'uitdaging-lekkende-ci-log', 'eh-fysiek-wifi-social'] },
     { k: 'Crypto en wachtwoorden', rooms: ['cryptografie', 'wachtwoorden-kraken', 'crack-the-hash', 'rainbow-tables-salt', 'tls-pki'] },
     { k: 'Reverse engineering', rooms: ['reverse-engineering', 'decoderen-ctf', 'malware-analyse-basis'] },
-    { k: 'Rapport en recht', rooms: ['eh-de-carriere', 'kwetsbaarheden-cvss', 'pentest-methodiek-rapportage', 'eh-bug-bounty-cvd', 'eh-capstone-glazen-huis'] },
+    { k: 'Rapport en recht', rooms: ['eh-de-carriere', 'kwetsbaarheden-cvss', 'pentest-methodiek-rapportage', 'eh-bug-bounty-cvd', 'eh-capstone-glazen-huis', 'eh-threat-modeling', 'uitdaging-rapport-review', 'eh-solliciteren-pentester'] },
   ];
   const MILESTONES = [
     { k: 'Fundament', cert: 'Basis', desc: 'Netwerken, web, Linux en Windows; je lab staat en je kent de regels.', rooms: ['eh-de-carriere', 'intro-cybersecurity', 'netwerken-basis', 'subnetting', 'hoe-het-web-werkt', 'linux-basis', 'windows-basis', 'eh-hacklab-methodiek'] },
@@ -159,7 +159,7 @@
     ['Enumeratie', [['portref', 'book', 'Poortreferentie'], ['cheatsheet', 'hq', 'Commandospiekbrief'], ['headers', 'question', 'Security-headers'], ['url', 'link', 'URL-ontleder'], ['secretscan', 'lock', 'Geheimen-scanner']]],
     ['Web en API', [['httpraw', 'link', 'HTTP-verzoek omzetten'], ['jwt', 'lock', 'JWT-inspecteur'], ['cyberchef', 'tools', 'CyberChef'], ['multidecode', 'reset', 'Multi-decoder'], ['cspaudit', 'question', 'CSP-evaluator'], ['cookieaudit', 'lock', 'Cookie-audit'], ['respdiff', 'chart', 'Antwoorden vergelijken']]],
     ['Wachtwoorden en Active Directory', [['attackpath', 'paths', 'Aanvalspaden in AD'], ['pwaudit', 'chart', 'Wachtwoordaudit-analyse'], ['hashid', 'question', 'Hash-herkenner'], ['hashcrack', 'flag', 'Hash-kraker'], ['entropy', 'lock', 'Entropie en kraaktijd'], ['wordlist', 'note', 'Woordenlijst-generator']]],
-    ['Rapportage', [['cvss', 'chart', 'CVSS-calculator'], ['vulnprio', 'flag', 'Kwetsbaarheden prioriteren']]],
+    ['Rapportage', [['cvss', 'chart', 'CVSS-calculator'], ['findingwriter', 'note', 'Bevinding schrijven'], ['attckmap', 'chart', 'ATT&CK-heatmap'], ['vulnprio', 'flag', 'Kwetsbaarheden prioriteren']]],
   ];
   const HQ_TOOLS = TOOL_GROUPS.flatMap((g) => g[1]);
   const toolMeta = (type) => (A().toolbox().find((t) => t.type === type)) || { type, name: type, desc: '', cfg: {} };

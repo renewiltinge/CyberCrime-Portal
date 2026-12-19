@@ -14,7 +14,7 @@ const url = 'file://' + path.join(__dirname, '..', 'index.html');
     await p.goto(url + '#/', { waitUntil: 'networkidle' });
     
     const hrefs = ['#/hq', '#/hq/werkplek', '#/hq/oefenlog', '#/hq/bedrijf', '#/tools'];
-    for (const t of ['nmapbuilder','portref','cheatsheet','scope','headers','entropy','wordlist','dork','cvss','cyberchef','hashid','hashcrack','jwt','subnet','url','multidecode','nmapparse','attackpath','pwaudit','httpraw','ctrecon','mailauth','secretscan','cspaudit','cookieaudit','respdiff','vulnprio']) hrefs.push('#/hq/tool/' + t);
+    for (const t of ['nmapbuilder','portref','cheatsheet','scope','headers','entropy','wordlist','dork','cvss','cyberchef','hashid','hashcrack','jwt','subnet','url','multidecode','nmapparse','attackpath','pwaudit','httpraw','ctrecon','mailauth','secretscan','cspaudit','cookieaudit','respdiff','vulnprio','attckmap','findingwriter']) hrefs.push('#/hq/tool/' + t);
     for (const hsh of hrefs) {
       await p.goto(url + hsh); await p.waitForTimeout(150);
       const sw = await p.evaluate(() => document.documentElement.scrollWidth);
@@ -72,6 +72,21 @@ const url = 'file://' + path.join(__dirname, '..', 'index.html');
     if ((await p.$$('.hq-table tbody tr')).length !== 9) errs.push(tag + ' vulnprio heeft geen 9 rijen');
     if (!(await p.$('svg[role="img"][aria-label^="Spreidingsplot"]'))) errs.push(tag + ' vulnprio zonder spreidingsplot');
     if (!(await p.textContent('.hq-table tbody tr td:nth-child(2) strong')).includes('Log4Shell')) errs.push(tag + ' vulnprio zet Log4Shell niet bovenaan');
+    await p.goto(url + '#/hq/tool/attckmap'); await p.waitForTimeout(150);
+    if ((await p.$$('[data-tid]')).length < 20) errs.push(tag + ' attckmap toont te weinig technieken');
+    { const t = await p.textContent('.lab'); if (!t.includes('Command and Control is leeg')) errs.push(tag + ' attckmap meldt het gat niet'); }
+    await p.click('[data-tid="T1110.002"]'); await p.waitForTimeout(80);
+    if (!(await p.textContent('.lab')).includes('Kerberoasting van svc_backup')) errs.push(tag + ' attckmap toont de bevinding bij de techniek niet');
+    await p.goto(url + '#/hq/tool/findingwriter'); await p.waitForTimeout(150);
+    { const t = await p.textContent('.lab'); ['Nog niet klaar', '7,5', 'PR:N maar je moet inloggen'].forEach((n) => { if (!t.includes(n)) errs.push(tag + ' findingwriter mist "' + n + '"'); }); }
+    await p.selectOption('select[aria-label="PR Rechten vooraf"]', 'L'); await p.waitForTimeout(80);
+    if (!(await p.textContent('.lab')).includes('6,5')) errs.push(tag + ' findingwriter rekent PR:L niet door');
+    { const before = await p.evaluate(() => JSON.parse(localStorage.getItem('nineminds-cyber-dojo-v1')).hq.eng[0].findings.length);
+      const add = await p.$('button:has-text("Toevoegen aan opdracht")');
+      if (!add) errs.push(tag + ' findingwriter zonder knop Toevoegen aan opdracht');
+      else { await add.click(); await p.waitForTimeout(80); await p.click('button:has-text("Bijwerken in opdracht")'); await p.waitForTimeout(80);
+        const after = await p.evaluate(() => JSON.parse(localStorage.getItem('nineminds-cyber-dojo-v1')).hq.eng[0].findings.length);
+        if (after !== before + 1) errs.push(tag + ' findingwriter voegt niet precies een bevinding toe (' + before + ' -> ' + after + ')'); } }
     await p.goto(url + '#/hq/oefenlog'); await p.fill('input[aria-label="Naam"]', 'Lame'); await p.click('button:has-text("Toevoegen")'); await p.waitForTimeout(100);
     await p.goto(url + '#/hq/tool/nmapbuilder'); 
     await p.goto(url + '#/hq/tool/headers'); 

@@ -788,7 +788,19 @@
     tx(14, T + ph / 2, 'EPSS-kans (waarschijnlijkheid)', { 'text-anchor': 'middle', transform: 'rotate(-90 14 ' + (T + ph / 2) + ')' });
     // punten die (bijna) op elkaar liggen, krijgen één gezamenlijk label
     const groups = [];
-    pts.forEach((r) => { const x = X(r.cvss), y = Y(r.epss); const g = groups.find((q) => Math.abs(q.x - x) < 32 && Math.abs(q.y - y) < 10); if (g) { g.items.push(r); g.minX = Math.min(g.minX, x); g.maxX = Math.max(g.maxX, x); } else groups.push({ x, y, minX: x, maxX: x, items: [r] }); });
+    // Transitief samenvoegen: een groep groeit zolang een punt binnen 32 px (x) en 12 px (y) van haar rand ligt.
+    const near = (a, b) => a.minX - 32 <= b.maxX && b.minX - 32 <= a.maxX && a.minY - 12 <= b.maxY && b.minY - 12 <= a.maxY;
+    pts.forEach((r) => { const x = X(r.cvss), y = Y(r.epss); groups.push({ x, y, minX: x, maxX: x, minY: y, maxY: y, items: [r] }); });
+    for (let merged = true; merged;) {
+      merged = false;
+      for (let i = 0; i < groups.length && !merged; i++) for (let j = i + 1; j < groups.length && !merged; j++) {
+        if (!near(groups[i], groups[j])) continue;
+        const a = groups[i], b = groups.splice(j, 1)[0];
+        a.items.push(...b.items); a.minX = Math.min(a.minX, b.minX); a.maxX = Math.max(a.maxX, b.maxX); a.minY = Math.min(a.minY, b.minY); a.maxY = Math.max(a.maxY, b.maxY);
+        merged = true;
+      }
+    }
+    groups.forEach((g) => { g.items.sort((p, q) => p.rank - q.rank); g.y = g.minY; });
     const placed = [];
     groups.forEach((gr) => {
       gr.items.forEach((r) => {

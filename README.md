@@ -153,13 +153,16 @@ Het pad naar je eerste baan als pentester of bug bounty hunter, met een eigen da
 9. **OSINT en passieve verkenning** — scope, certificaattransparantie, DNS, RDAP en ASN, Wayback, metadata, gelekte gegevens en een verkenningsrapport.
 10. **Cloud-pentest** — gedeelde verantwoordelijkheid, publieke opslag, gelekte sleutels, IAM-paden, IMDSv2 en wat de verdediger in CloudTrail en Entra ziet.
 11. **Fysiek, wifi en social engineering** — het juridisch kader, de autorisatiebrief, rogue access points herkennen, een campagne onder contract en resultaten zonder schuld.
-12. **Proefpentest: Operatie Glazen Huis** — alle fasen in één opdracht, van scope tot rapport.
+12. **Threat modeling** — dataflowdiagrammen, vertrouwensgrenzen, STRIDE per element, aanvalsbomen, PASTA en LINDDUN, en van dreiging naar testcase.
+13. **Beveiliging van AI-toepassingen (LLM's)** — de OWASP Top 10 voor LLM-toepassingen, indirecte prompt injection als ontwerpprobleem, te veel rechten voor agents, RAG, testen binnen scope, MITRE ATLAS en NIST AI RMF.
+14. **Solliciteren als pentester** — een portfolio dat werkt, je cv, de markt en screening in Nederland en België, het gesprek, salaris en je eerste 90 dagen.
+15. **Proefpentest: Operatie Glazen Huis** — alle fasen in één opdracht, van scope tot rapport.
 
 **Hacker HQ** bundelt: een dojo-rang en skill-radar, een certificeringsroute in vijf mijlpalen met doel en streefdatum, een **pentest-werkplek** (scope met live controle, hosts, bevindingen met CVSS, checklist per fase, rapport in Markdown), een **oefenlog** voor machines op Hack The Box, TryHackMe en andere platforms, een activiteitenkaart, en zestien tools, waaronder acht nieuwe: Nmap-commandobouwer, poort- en dienstenreferentie, scope-checker, security-header-check, entropie- en kraaktijdrekenaar, woordenlijst-generator, dork-bouwer en commandospiekbrief. Alles blijft in je browser en gaat mee in je back-up.
 
 HQ is ook de werkplek van **NineMinds** ([ADR-0006](docs/adr/0006-hq-als-werkplek-van-nineminds.md)): een ops-console met een briefing van vandaag, een bedrijfsprofiel (`#/hq/bedrijf`), per opdracht een live netwerkkaart en risicoraster, een **rapport penetratietest** en een **opdrachtbevestiging met vrijwaring** in huisstijl (afdrukbaar als pdf), en vier extra tools: Nmap-uitvoer lezen (met import in de werkplek), aanvalspaden in AD (kortste pad en knelpunten), wachtwoordaudit-analyse en HTTP-verzoek omzetten (met geheimen weggelakt).
 
-Zeven geavanceerde tools voor verkenning, web en rapportage: **subdomeinen uit certificaatlogs** (crt.sh-export ordenen), **SPF-, DMARC- en DKIM-check** (hoe makkelijk is spoofen), **geheimen-scanner** (sleutels en tokens in code en logs, gemaskeerd), **CSP-evaluator**, **cookie-audit**, **antwoorden vergelijken** (verraadt een loginpagina of een gebruiker bestaat?) en **kwetsbaarheden prioriteren** (CVSS, EPSS, KEV en blootstelling, met een spreidingsplot). Ze analyseren en verklaren; ze maken geen aanvalsstrings.
+Negen geavanceerde tools voor verkenning, web en rapportage: **subdomeinen uit certificaatlogs** (crt.sh-export ordenen), **SPF-, DMARC- en DKIM-check** (hoe makkelijk is spoofen), **geheimen-scanner** (sleutels en tokens in code en logs, gemaskeerd), **CSP-evaluator**, **cookie-audit**, **antwoorden vergelijken** (verraadt een loginpagina of een gebruiker bestaat?) **kwetsbaarheden prioriteren** (CVSS, EPSS, KEV en blootstelling, met een spreidingsplot), een **ATT&CK-heatmap** (technieken per tactiek, gaten in de keten, export als Navigator-laag) en **bevinding schrijven** (CVSS 3.1, live kwaliteitscontrole, direct in je opdracht). Ze analyseren en verklaren; ze maken geen aanvalsstrings.
 
 **AI-mentor** (`#/hq/mentor`, [ADR-0007](docs/adr/0007-ai-mentor.md)): Claude als reviewer, docent en coach. Laat een bevinding beoordelen, de managementsamenvatting schrijven (over te nemen in het rapport), een hint geven bij een vraag in een room zonder het antwoord te verklappen, een writeup maken van je oefenlog, of spar over je loopbaan. De mentor loopt via je eigen Cloudflare Worker in [`mentor/`](mentor/README.md), zodat de API-sleutel nooit in de browser staat; installeren kost ongeveer tien minuten, gebruik meestal een paar cent per vraag.
 
@@ -251,6 +254,10 @@ Geen uitleg en geen stappenplan: alleen een opdracht en het bewijs. De antwoorde
 20. **★★★ De lekkende buildlog**: Een openbare buildlog laat een registrytoken zien. Is het gebruikt, en naar welke image ga je terug?
 21. **★★ Het vergeten subdomein**: Reconstrueer het aanvalsoppervlak uit certificaatlogs en DNS, en prioriteer wat je vindt.
 22. **★★★ De vergiftigde resetlink**: Drie accounts overgenomen na een wachtwoordreset. Vind de oorzaak en het token dat nog open staat.
+23. **★★ Ja, ja, goedkeuren**: Een nacht vol MFA-pushmeldingen tot iemand op goedkeuren drukt. Wie, wanneer, en wat deed de aanvaller daarna?
+24. **★★★ Eén klik op Accepteren**: Een medewerker gaf een OAuth-app toegang tot de mailbox. Waarom hielp de wachtwoordreset niet?
+25. **★★★ Het cv dat geen cv was**: Sporen van een webshell na misbruik van een uploadformulier, zonder de webshell zelf te zien.
+26. **★★★ De rode pen**: Review het pentestrapport van een junior collega en vind zes fouten.
 
 ### 🏁 Eindopdracht
 1. **Mini-CTF: Operatie KoffieKlap** — breng alles samen in een afsluitende Capture The Flag met zes vlaggen.
