@@ -164,6 +164,8 @@ HQ is ook de werkplek van **NineMinds** ([ADR-0006](docs/adr/0006-hq-als-werkple
 
 Negen geavanceerde tools voor verkenning, web en rapportage: **subdomeinen uit certificaatlogs** (crt.sh-export ordenen), **SPF-, DMARC- en DKIM-check** (hoe makkelijk is spoofen), **geheimen-scanner** (sleutels en tokens in code en logs, gemaskeerd), **CSP-evaluator**, **cookie-audit**, **antwoorden vergelijken** (verraadt een loginpagina of een gebruiker bestaat?) **kwetsbaarheden prioriteren** (CVSS, EPSS, KEV en blootstelling, met een spreidingsplot), een **ATT&CK-heatmap** (technieken per tactiek, gaten in de keten, export als Navigator-laag) en **bevinding schrijven** (CVSS 3.1, live kwaliteitscontrole, direct in je opdracht). Ze analyseren en verklaren; ze maken geen aanvalsstrings.
 
+**Beveiligingsstatus per laag** (`#/hq/status/<opdracht>`, [ADR-0008](docs/adr/0008-beveiligingsstatus-per-laag.md)): toon een klant per laag van de verdediging (van governance en firewall tot data, identiteit en monitoring) welke van de 82 maatregelen getoetst zijn, met welk bewijs en op welke datum, met verwijzingen naar CIS Controls v8, ISO/IEC 27001:2022 en NIS2. Koppel de bevindingen en scanresultaten (CSV uit Nessus/Tenable of OpenVAS/Greenbone) aan de lagen, leg momentopnamen vast voor het verloop, en druk een klantversie in huisstijl af als pdf. Wat niet getoetst is telt nooit als goed, en de pagina noemt niets "veilig": alleen wat op welke datum is aangetoond.
+
 **AI-mentor** (`#/hq/mentor`, [ADR-0007](docs/adr/0007-ai-mentor.md)): Claude als reviewer, docent en coach. Laat een bevinding beoordelen, de managementsamenvatting schrijven (over te nemen in het rapport), een hint geven bij een vraag in een room zonder het antwoord te verklappen, een writeup maken van je oefenlog, of spar over je loopbaan. De mentor loopt via je eigen Cloudflare Worker in [`mentor/`](mentor/README.md), zodat de API-sleutel nooit in de browser staat; installeren kost ongeveer tien minuten, gebruik meestal een paar cent per vraag.
 
 ### 🔎 Tactisch analist cybercrime
@@ -384,6 +386,7 @@ Werkwijze:
 | `node tools/audit.js [--md]` | Classificeert elke vraag (herinneren, toepassen, analyseren) en zet de rooms op volgorde van zwakste eerst. |
 | `node tools/labtest-hq.js` | Test Hacker HQ: dashboard, alle HQ-tools, de werkplek (scope, bevinding, rapport), nmap-import, aanvalspad, weglakken, rapport en opdrachtbevestiging, en het oefenlog, ook op 390 px. |
 | `node tools/labtest-mentor.js` | Test de AI-mentor met een nagebootste worker: instellen, toestemming, streaming en opmaak, samenvatting in het rapport, hint vanuit een room, writeup, coach, fouten, weigering en XSS, ook op 390 px. |
+| `node tools/labtest-status.js` | Test de beveiligingsstatus per laag: voorbeeld laden, scores en visual, waarschuwing bij voldoet zonder bewijs, CSV-import met ontdubbelen, momentopnamen, klantversie zonder geheimen, XSS en herladen, ook op 390 px. |
 | `cd mentor && npm test` | Test de mentor-worker zelf (toegang, CORS, invoer, streaming, fouten) met een nagebootste Claude API. |
 | `node tools/labtest-meester.js` | Test de labs van Meesterproeven (Vigenère, many-time pad, Benford, Bayes, RSA, VM), de sleutelcasussen en de antwoorden van die rooms. |
 
