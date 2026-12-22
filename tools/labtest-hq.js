@@ -14,7 +14,7 @@ const url = 'file://' + path.join(__dirname, '..', 'index.html');
     await p.goto(url + '#/', { waitUntil: 'networkidle' });
     
     const hrefs = ['#/hq', '#/hq/werkplek', '#/hq/oefenlog', '#/hq/bedrijf', '#/tools'];
-    for (const t of ['nmapbuilder','portref','cheatsheet','scope','headers','entropy','wordlist','dork','cvss','cyberchef','hashid','hashcrack','jwt','subnet','url','multidecode','nmapparse','attackpath','pwaudit','httpraw','ctrecon','mailauth','secretscan','cspaudit','cookieaudit','respdiff','vulnprio','attckmap','findingwriter']) hrefs.push('#/hq/tool/' + t);
+    for (const t of ['nmapbuilder','portref','cheatsheet','scope','headers','entropy','wordlist','dork','cvss','cyberchef','hashid','hashcrack','jwt','subnet','url','multidecode','nmapparse','attackpath','pwaudit','httpraw','ctrecon','mailauth','secretscan','cspaudit','cookieaudit','respdiff','vulnprio','attckmap','findingwriter','exifview','hexedit']) hrefs.push('#/hq/tool/' + t);
     for (const hsh of hrefs) {
       await p.goto(url + hsh); await p.waitForTimeout(150);
       const sw = await p.evaluate(() => document.documentElement.scrollWidth);
@@ -87,6 +87,17 @@ const url = 'file://' + path.join(__dirname, '..', 'index.html');
       else { await add.click(); await p.waitForTimeout(80); await p.click('button:has-text("Bijwerken in opdracht")'); await p.waitForTimeout(80);
         const after = await p.evaluate(() => JSON.parse(localStorage.getItem('nineminds-cyber-dojo-v1')).hq.eng[0].findings.length);
         if (after !== before + 1) errs.push(tag + ' findingwriter voegt niet precies een bevinding toe (' + before + ' -> ' + after + ')'); } }
+    // bestanden en forensie: metadata lezen en wissen, hex-editor bewerken, ongedaan maken en zoeken
+    await expect('exifview', ['Locatie: 52.373100, 4.892200', 'BodySerialNumber NM-0004217', 'ligt vóór', 'Ingebedde miniatuur']);
+    await p.click('button:has-text("Maak schone kopie")'); await p.waitForTimeout(200);
+    if (!(await p.textContent('.lab')).includes('Geen GPS-gegevens meer')) errs.push(tag + ' exifview: kopie heeft nog GPS');
+    await expect('hexedit', ['PNG-afbeelding', 'past niet bij de inhoud', 'NM{data-na-IEND-gevonden}']);
+    await p.click('.hq-hexview [data-o="0"][data-p="hex"]'); await p.keyboard.type('41'); await p.waitForTimeout(50);
+    if ((await p.$eval('.hq-hexview [data-o="0"][data-p="hex"]', (e) => e.textContent + e.getAttribute('data-mod'))) !== '411') errs.push(tag + ' hexedit: byte niet overschreven of niet gemarkeerd');
+    await p.keyboard.press('Control+z'); await p.keyboard.press('Control+z'); await p.waitForTimeout(50);
+    if ((await p.$eval('.hq-hexview [data-o="0"][data-p="hex"]', (e) => e.textContent + (e.getAttribute('data-mod') || ''))) !== '89') errs.push(tag + ' hexedit: ongedaan maken werkt niet');
+    await p.fill('input[aria-label="Zoeken"]', '49 45 ?? 44'); await p.press('input[aria-label="Zoeken"]', 'Enter'); await p.waitForTimeout(50);
+    if (!(await p.textContent('.lab')).includes('Treffer 1 van 2 op 0x000000A0')) errs.push(tag + ' hexedit: zoeken met jokerteken vindt IEND niet');
     await p.goto(url + '#/hq/oefenlog'); await p.fill('input[aria-label="Naam"]', 'Lame'); await p.click('button:has-text("Toevoegen")'); await p.waitForTimeout(100);
     await p.goto(url + '#/hq/tool/nmapbuilder'); 
     await p.goto(url + '#/hq/tool/headers'); 

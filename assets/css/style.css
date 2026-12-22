@@ -1191,9 +1191,9 @@ a.hq-mini:hover span:first-child { text-decoration: underline; }
 /* ---------- Hacker HQ: AI-mentor (assets/js/hq-mentor.js, ADR-0007) ----------
    De mentor schrijft op papier (inkt), de status staat op een machineregel. Geen derde kleur:
    klaar is violet met vinkje, een fout of weigering vermiljoen. */
-.hq-mentor-card { display: flex; flex-direction: row; gap: 24px; align-items: center; justify-content: space-between; }
-.hq-mentor-card p { margin-bottom: 0; }
-.hq-mentor-card .btn { flex: none; }
+.hq-ars-card, .hq-mentor-card { display: flex; flex-direction: row; gap: 24px; align-items: center; justify-content: space-between; }
+.hq-ars-card p, .hq-mentor-card p { margin-bottom: 0; }
+.hq-ars-card .btn, .hq-mentor-card .btn { flex: none; }
 .hq-mentor-settings { border: 1px solid var(--border-strong); background: var(--surface); padding: 12px 18px; margin: 6px 0 22px; }
 .hq-mentor-settings summary { cursor: pointer; list-style: none; padding: 4px 0; }
 .hq-mentor-settings summary::-webkit-details-marker { display: none; }
@@ -1242,7 +1242,7 @@ mark.hq-todo { background: transparent; border-bottom: 1px dashed var(--text); c
 .hq-rowacts { white-space: nowrap; }
 .hintrow .hq-askmentor { margin-left: 16px; display: inline-flex; align-items: center; gap: 4px; }
 @media (max-width: 620px) {
-  .hq-mentor-card { flex-direction: column; align-items: flex-start; }
+  .hq-ars-card, .hq-mentor-card { flex-direction: column; align-items: flex-start; }
   .hq-mentor-out { padding: 16px; }
   .hq-bubble { max-width: 100%; }
 }
@@ -1408,4 +1408,85 @@ mark.hq-todo { background: transparent; border-bottom: 1px dashed var(--text); c
   .hq-st-ctab { font-size: 0.78rem; }
   .hq-st-dlayer { break-inside: auto; }
   .hq-st-dlhead { break-after: avoid; }
+}
+
+/* Arsenaal (hq-arsenaal.js) */
+.hq-ars-ethics { margin-top: 10px; }
+.hq-ars-ctrl { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: end; margin: 18px 0 14px; }
+.hq-ars-searchwrap { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 12px; min-height: 44px; }
+.hq-ars-searchwrap .ic { color: var(--muted); flex: none; }
+.hq-ars-search { flex: 1; border: 0; background: transparent; color: var(--text); font: inherit; min-height: 42px; outline: none; min-width: 0; }
+.hq-ars-field { display: flex; flex-direction: column; gap: 3px; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.hq-ars-var { min-height: 38px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.82rem; padding: 0 10px; width: 150px; }
+.hq-ars-filters { align-items: center; }
+.hq-ars-flabel { font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.chip.hq-ars-kitchip { margin-left: auto; }
+.hq-ars-h2 { font-size: 1.1rem; margin: 26px 0 6px; padding-top: 14px; border-top: 2px solid var(--text); }
+.hq-ars-wfsec .hq-ars-h2 { border-top: 0; padding-top: 0; }
+.hq-ars-wfgrid { margin-top: 10px; }
+.hq-ars-wftile h3 { font-size: 0.95rem; }
+.hq-ars-count { margin: 2px 0 10px; }
+.hq-ars-catname { margin: 18px 0 8px; color: var(--muted); }
+.hq-ars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-left: 1px solid var(--border); border-top: 1px solid var(--border); }
+.hq-ars-tcard { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); text-decoration: none; color: inherit; }
+.hq-ars-tcard:hover { background: var(--surface-2); }
+.hq-ars-tcard-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.hq-ars-tcard-head h3 { margin: 0; font-size: 1rem; }
+.hq-ars-tcard p { margin: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.5; flex: 1; }
+.hq-ars-tcard-go { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.hq-ars-tcard:hover .hq-ars-tcard-go { color: var(--text); }
+.hq-ars-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.hq-ars-tag { font-size: 0.64rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 1px 6px; }
+.hq-ars-tag.ref { border-color: var(--bad); color: var(--bad); }
+.hq-ars-tag.deep { border-color: var(--accent); color: var(--accent); }
+.hq-ars-star { flex: none; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; }
+.hq-ars-star:hover { border-color: var(--text); color: var(--text); }
+.hq-ars-star.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.hq-ars-kitbar { margin: 26px 0 10px; border: 1px solid var(--border-strong); background: var(--surface-2); padding: 16px; }
+.hq-ars-kithead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+.hq-ars-kitpill { gap: 4px; }
+.hq-ars-kitx { border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 1.1em; line-height: 1; padding: 0 0 0 2px; }
+.hq-ars-scriptbox { margin-top: 12px; }
+.hq-ars-scripthead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.hq-ars-script { margin: 0; padding: 12px 14px; background: var(--screen-bg); color: var(--syn-text); font-size: 0.78rem; line-height: 1.6; }
+.hq-ars-meta { display: grid; grid-template-columns: repeat(4, auto); gap: 10px 26px; align-items: center; margin: 4px 0 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.hq-ars-meta > div { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; }
+.hq-ars-meta-act { margin-left: auto; align-self: center; }
+.hq-ars-sec { margin: 0 0 8px; }
+.hq-ars-install td { padding: 8px 12px 8px 0; vertical-align: top; }
+.hq-ars-os { font-weight: 600; white-space: nowrap; width: 120px; }
+.hq-ars-inline { font-family: var(--mono); font-size: 0.82rem; overflow-wrap: anywhere; }
+.hq-ars-cmds { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--border); }
+.hq-ars-cmdrow { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.hq-ars-cmdline { display: flex; gap: 8px; align-items: stretch; }
+.hq-ars-cmdscroll { flex: 1; min-width: 0; background: var(--surface-2); border: 1px solid var(--border); }
+.hq-ars-cmd { display: block; font-family: var(--mono); font-size: 0.82rem; padding: 9px 12px; white-space: pre; }
+.hq-ars-copy { flex: none; white-space: nowrap; }
+.hq-ars-cmduitleg { margin: 7px 0 0; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
+.hq-ars-why { max-width: var(--read); line-height: 1.6; }
+.hq-ars-list { margin: 10px 0 0; padding-left: 20px; }
+.hq-ars-list li { margin: 6px 0; line-height: 1.55; }
+.hq-ars-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 10px; }
+.hq-ars-linkcol { display: flex; flex-direction: column; gap: 6px; }
+.hq-ars-steps { list-style: none; padding: 0; margin: 10px 0; counter-reset: s; }
+.hq-ars-steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--border); }
+.hq-ars-stepno { font-family: var(--mono); font-size: 0.9rem; color: var(--muted); }
+.hq-ars-stepbody { min-width: 0; }
+.hq-ars-steptool { display: inline-block; margin-top: 8px; font-size: 0.84rem; }
+@media (max-width: 900px) {
+  .hq-ars-grid { grid-template-columns: 1fr 1fr; }
+  .hq-ars-meta { grid-template-columns: repeat(2, auto); }
+  .hq-ars-meta-act { grid-column: 1 / -1; margin-left: 0; }
+}
+@media (max-width: 620px) {
+  .hq-ars-ctrl { grid-template-columns: 1fr; }
+  .hq-ars-var { width: 100%; }
+  .hq-ars-field { width: 100%; }
+  .hq-ars-grid { grid-template-columns: 1fr; }
+  .chip.hq-ars-kitchip { margin-left: 0; }
+  .hq-ars-install td { display: block; padding: 2px 0; }
+  .hq-ars-install td .btn { display: flex; margin-top: 6px; }
+  .hq-ars-install code { white-space: normal; word-break: break-all; }
+  .hq-ars-os { width: auto; }
+  .hq-ars-cmdline { flex-direction: column; }
 }

@@ -443,7 +443,7 @@
       const c = CS.hq.career();
       home.append(homeSection('Tweede portaal: Hacker HQ', 'Voor wie ethical hacker wil worden.', el('a', { class: 'hq-banner', href: '#/hq' }, [
         el('span', { class: 'glyph' }, CS.icon('hq', 26)),
-        el('div', {}, [el('h3', { text: 'Je commandocentrum als ethical hacker' }), el('p', { text: 'Carrièrerang, skill-radar, certificeringsroute van eJPT tot OSCP, een pentest-werkplek met rapportexport, een oefenlog en 29 tools.' })]),
+        el('div', {}, [el('h3', { text: 'Je commandocentrum als ethical hacker' }), el('p', { text: 'Carrièrerang, skill-radar, certificeringsroute van eJPT tot OSCP, een pentest-werkplek met rapportexport, een oefenlog en 31 tools.' })]),
         el('div', { class: 'prog' }, [el('span', { class: 'stamp', text: c.rank[1] }), meterLine(c.p, c.p >= 1), el('span', { class: 'num', text: Math.round(c.p * 100) + '%' })]),
         el('span', { class: 'go' }, CS.icon('arrowRight', 20)),
       ]), 'hq'));
@@ -1376,6 +1376,8 @@
     { type: 'vulnprio', name: 'Kwetsbaarheden prioriteren', desc: 'CVSS, EPSS, KEV en blootstelling samen tot een volgorde die je kunt uitleggen.', cfg: {} },
     { type: 'attckmap', name: 'ATT&CK-heatmap', desc: 'Technieken uit je bevindingen per tactiek in een matrix, met gaten in de keten en een Navigator-laag als export.', cfg: {} },
     { type: 'findingwriter', name: 'Bevinding schrijven', desc: 'Een bevinding opstellen met CVSS-berekening en een live kwaliteitscontrole, en toevoegen aan je opdracht.', cfg: {} },
+    { type: 'exifview', name: 'Metadata lezen (ExifTool-stijl)', desc: 'Sleep een foto, pdf of Office-bestand erin en zie de metadata: camera, GPS, auteur, software, tijden. Alles blijft lokaal.', cfg: {} },
+    { type: 'hexedit', name: 'Hex-editor', desc: 'Een bestand byte voor byte bekijken en bewerken: zoeken, magic bytes herkennen, strings en een gewijzigde kopie opslaan.', cfg: {} },
     { type: 'httpraw', name: 'HTTP-verzoek omzetten', desc: 'Een ruw verzoek uit Burp naar curl, Python of fetch, met geheimen weggelakt voor je rapport.', cfg: {} },
     { type: 'cheatsheet', name: 'Commandospiekbrief', desc: 'Doorzoekbare commando\'s per fase, met jouw doel-IP er al in ingevuld.', cfg: {} },
     { type: 'password', name: 'Wachtwoord-analyse', desc: 'Live de sterkte en kraaktijd van een wachtwoord zien.', cfg: {} },

@@ -158,6 +158,7 @@
     ['Voorbereiding en verkenning', [['scope', 'target', 'Scope-checker'], ['dork', 'search', 'Dork-bouwer'], ['ctrecon', 'radar', 'Subdomeinen uit CT-logs'], ['mailauth', 'question', 'SPF, DMARC en DKIM'], ['nmapbuilder', 'radar', 'Nmap-commandobouwer'], ['nmapparse', 'chart', 'Nmap-uitvoer lezen'], ['subnet', 'paths', 'Subnet-calculator']]],
     ['Enumeratie', [['portref', 'book', 'Poortreferentie'], ['cheatsheet', 'hq', 'Commandospiekbrief'], ['headers', 'question', 'Security-headers'], ['url', 'link', 'URL-ontleder'], ['secretscan', 'lock', 'Geheimen-scanner']]],
     ['Web en API', [['httpraw', 'link', 'HTTP-verzoek omzetten'], ['jwt', 'lock', 'JWT-inspecteur'], ['cyberchef', 'tools', 'CyberChef'], ['multidecode', 'reset', 'Multi-decoder'], ['cspaudit', 'question', 'CSP-evaluator'], ['cookieaudit', 'lock', 'Cookie-audit'], ['respdiff', 'chart', 'Antwoorden vergelijken']]],
+    ['Bestanden en forensie', [['exifview', 'search', 'Metadata (ExifTool-stijl)'], ['hexedit', 'tools', 'Hex-editor']]],
     ['Wachtwoorden en Active Directory', [['attackpath', 'paths', 'Aanvalspaden in AD'], ['pwaudit', 'chart', 'Wachtwoordaudit-analyse'], ['hashid', 'question', 'Hash-herkenner'], ['hashcrack', 'flag', 'Hash-kraker'], ['entropy', 'lock', 'Entropie en kraaktijd'], ['wordlist', 'note', 'Woordenlijst-generator']]],
     ['Rapportage', [['cvss', 'chart', 'CVSS-calculator'], ['findingwriter', 'note', 'Bevinding schrijven'], ['attckmap', 'chart', 'ATT&CK-heatmap'], ['vulnprio', 'flag', 'Kwetsbaarheden prioriteren']]],
   ];
@@ -245,6 +246,10 @@
       grid.append(g);
     });
     wrap.append(section('Gereedschap', HQ_TOOLS.length + ' tools op volgorde van een opdracht. Alles draait in je browser; er gaat niets het netwerk op.', grid));
+    if (CS.hqArsenaal) wrap.append(el('div', { class: 'hq-card hq-span hq-ars-card' }, [
+      el('div', {}, [el('div', { class: 'stamp', text: 'Arsenaal · ' + CS.hqArsenaal.count() + ' echte tools' }), el('h3', { text: 'De tools van het vak, met hoe je ze gebruikt' }),
+        el('p', { text: 'ExifTool, hexedit en ImHex, nmap, Burp, Wireshark, Ghidra, hashcat en meer: waarvoor, installeren, de belangrijkste commando\'s, valkuilen en waar je oefent. Plus stappenplannen en je eigen kit.' })]),
+      el('a', { class: 'btn primary', href: '#/hq/arsenaal' }, [CS.icon('tools', 16), el('span', { text: 'Naar het arsenaal' })])]));
 
     // Werkplek en oefenlog
     const engs = hq().eng;
@@ -499,10 +504,11 @@
   }
 
   CS.renderHQ = function (h) {
-    const m = h.match(/^#\/hq\/(werkplek|oefenlog|tool|bedrijf|rapport|roe|mentor|status)(?:\/(.+))?$/);
+    const m = h.match(/^#\/hq\/(werkplek|oefenlog|tool|bedrijf|rapport|roe|mentor|status|arsenaal)(?:\/(.+))?$/);
     const P = CS.hqPro;
     if (!m) renderDash();
     else if (m[1] === 'mentor' && CS.hqMentor) CS.hqMentor.render(h);
+    else if (m[1] === 'arsenaal' && CS.hqArsenaal) CS.hqArsenaal.render(m[2] ? decodeURIComponent(m[2]) : '');
     else if (m[1] === 'status' && CS.hqStatus) CS.hqStatus.render(m[2] ? decodeURIComponent(m[2]) : '');
     else if (m[1] === 'bedrijf' && P) P.renderProfile();
     else if (m[1] === 'rapport' && P) P.renderReport(decodeURIComponent(m[2] || ''));
